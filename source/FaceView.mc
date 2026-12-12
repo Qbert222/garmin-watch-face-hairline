@@ -46,6 +46,25 @@ class FaceView extends WatchUi.WatchFace {
     const HANDS_FLOATING = 4;
     const HANDS_DAUPHINE = 5;
     const DEFAULT_STYLE = 2;
+
+    // Complication types as plain numbers (same values as
+    // Complications.COMPLICATION_TYPE_*): the fenix 6 has no Complications
+    // module, and touching it there crashes the face.
+    const CT_INVALID = 0;
+    const CT_BATTERY = 1;
+    const CT_STEPS = 2;
+    const CT_CALORIES = 3;
+    const CT_FLOORS_CLIMBED = 4;
+    const CT_INTENSITY_MINUTES = 5;
+    const CT_SUNRISE = 13;
+    const CT_SUNSET = 14;
+    const CT_NOTIFICATION_COUNT = 17;
+    const CT_HEART_RATE = 18;
+    const CT_RECOVERY_TIME = 21;
+    const CT_STRESS = 22;
+    const CT_BODY_BATTERY = 23;
+    const CT_SOLAR_INPUT = 37;
+    const CT_CURRENT_TEMPERATURE = 38;
     // The editor's "data colour" list doubles as a switch for the wordmark
     // and the small digital time; each entry is a distinct grey.
     const SHOW_BOTH = 0xAAAAAA;
@@ -71,8 +90,8 @@ class FaceView extends WatchUi.WatchFace {
     private var _showLogo as Boolean = true;
     private var _showTime as Boolean = true;
     // Complication type per slot, or null for an empty slot.
-    private var _left as Number? = Complications.COMPLICATION_TYPE_RECOVERY_TIME as Number;
-    private var _right as Number? = Complications.COMPLICATION_TYPE_STEPS as Number;
+    private var _left as Number? = CT_RECOVERY_TIME as Number;
+    private var _right as Number? = CT_STEPS as Number;
     // Small readout under the battery (battery days, solar, temperature, ...).
     private var _top as Number? = null;
     // Slot the editor is currently animating; the face leaves it out.
@@ -92,6 +111,8 @@ class FaceView extends WatchUi.WatchFace {
     // Read the active configuration of the native editor, if this device has one.
     function loadConfig() as Void {
         if (!(Application has :WatchFaceConfig)) {
+            // No editor (fenix 6 / 7): the original Classic dial.
+            _dial = DIAL_CLASSIC;
             return;
         }
         applyConfig(Application.WatchFaceConfig.getSettings(null));
@@ -122,7 +143,7 @@ class FaceView extends WatchUi.WatchFace {
                 var ref = list[i];
                 var id = ref.complicationId;
                 var type = id == null ? null : id.getType() as Number;
-                if (type == Complications.COMPLICATION_TYPE_INVALID) {
+                if (type == CT_INVALID) {
                     type = null;
                 }
                 if (ref.uniqueIdentifier == SLOT_LEFT) {
@@ -346,16 +367,16 @@ class FaceView extends WatchUi.WatchFace {
         dc.drawLine(cx + s * r0, cy - c * r0, cx + s * r1, cy - c * r1);
     }
 
-    // Same, shifted sideways by `off` pixels (for double batons).
+    // Same, shifted sideways by `off` pixels (for double batons). The caller
+    // sets the colour: Connect IQ 3.x allows at most 9 parameters.
     private function radialOff(dc as Dc, cx as Number, cy as Number, i as Numeric, n as Number,
-                               r0 as Numeric, r1 as Numeric, off as Numeric, pen as Number, color as Number) as Void {
+                               r0 as Numeric, r1 as Numeric, off as Numeric, pen as Number) as Void {
         var a = i * 2 * Math.PI / n;
         var s = Math.sin(a);
         var c = Math.cos(a);
         var ox = c * off;
         var oy = s * off;
         dc.setPenWidth(pen);
-        dc.setColor(color, Graphics.COLOR_TRANSPARENT);
         dc.drawLine(cx + s * r0 + ox, cy - c * r0 + oy, cx + s * r1 + ox, cy - c * r1 + oy);
     }
 
@@ -381,8 +402,9 @@ class FaceView extends WatchUi.WatchFace {
         minuteTicks(dc, cx, cy, outer, r * 0.03);
         for (var h = 0; h < 12; h++) {
             if (h == 0) {
-                radialOff(dc, cx, cy, 0, 12, outer - r * 0.13, outer, px(3), px(2), _accent);
-                radialOff(dc, cx, cy, 0, 12, outer - r * 0.13, outer, -px(3), px(2), _accent);
+                dc.setColor(_accent, Graphics.COLOR_TRANSPARENT);
+                radialOff(dc, cx, cy, 0, 12, outer - r * 0.13, outer, px(3), px(2));
+                radialOff(dc, cx, cy, 0, 12, outer - r * 0.13, outer, -px(3), px(2));
             } else {
                 radial(dc, cx, cy, h, 12, outer - (h % 3 == 0 ? r * 0.13 : r * 0.10), outer, px(2), FG);
             }
@@ -528,18 +550,18 @@ class FaceView extends WatchUi.WatchFace {
             return null;
         }
         switch (_top) {
-            case Complications.COMPLICATION_TYPE_BATTERY: {
+            case CT_BATTERY: {
                 var stats = System.getSystemStats();
                 if ((stats has :batteryInDays) && stats.batteryInDays != null) {
                     return stats.batteryInDays.toNumber().toString() + "d";
                 }
                 return stats.battery.toNumber().toString() + "%";
             }
-            case Complications.COMPLICATION_TYPE_SOLAR_INPUT: {
+            case CT_SOLAR_INPUT: {
                 var v = complicationValue(_top as Number);
                 return v == null ? "--" : v.toString() + "%";
             }
-            case Complications.COMPLICATION_TYPE_CURRENT_TEMPERATURE: {
+            case CT_CURRENT_TEMPERATURE: {
                 var v = complicationValue(_top as Number);
                 return v == null ? "--" : v.toString() + "°";
             }
@@ -569,46 +591,46 @@ class FaceView extends WatchUi.WatchFace {
     private function fieldData(type as Number) as [String, Float?] {
         var info = ActivityMonitor.getInfo();
         switch (type) {
-            case Complications.COMPLICATION_TYPE_STEPS:
+            case CT_STEPS:
                 return [formatSteps(info.steps), ratio(info.steps, info.stepGoal)];
-            case Complications.COMPLICATION_TYPE_RECOVERY_TIME: {
+            case CT_RECOVERY_TIME: {
                 var rec = info.timeToRecovery;
                 if (rec == null) {
                     return ["--h", 0.0];
                 }
                 return [rec.toString() + "h", rec > 96 ? 1.0 : rec / 96.0];
             }
-            case Complications.COMPLICATION_TYPE_HEART_RATE: {
+            case CT_HEART_RATE: {
                 var hr = Activity.getActivityInfo().currentHeartRate;
                 if (hr == null) {
                     hr = complicationValue(type);
                 }
                 return [hr == null ? "--" : hr.toString(), null];
             }
-            case Complications.COMPLICATION_TYPE_BODY_BATTERY:
-            case Complications.COMPLICATION_TYPE_STRESS: {
+            case CT_BODY_BATTERY:
+            case CT_STRESS: {
                 var v = complicationValue(type);
                 return [v == null ? "--" : v.toString(), v == null ? 0.0 : ratio(v, 100)];
             }
-            case Complications.COMPLICATION_TYPE_CALORIES:
+            case CT_CALORIES:
                 return [formatSteps(info.calories), null];
-            case Complications.COMPLICATION_TYPE_FLOORS_CLIMBED: {
+            case CT_FLOORS_CLIMBED: {
                 var fl = (info has :floorsClimbed) ? info.floorsClimbed : null;
                 var goal = (info has :floorsClimbedGoal) ? info.floorsClimbedGoal : null;
                 return [fl == null ? "--" : fl.toString(), ratio(fl, goal)];
             }
-            case Complications.COMPLICATION_TYPE_INTENSITY_MINUTES: {
+            case CT_INTENSITY_MINUTES: {
                 var wk = (info has :activeMinutesWeek) ? info.activeMinutesWeek : null;
                 var mins = wk == null ? null : wk.total;
                 var goal = (info has :activeMinutesWeekGoal) ? info.activeMinutesWeekGoal : null;
                 return [mins == null ? "--" : mins.toString(), ratio(mins, goal)];
             }
-            case Complications.COMPLICATION_TYPE_SUNRISE:
-            case Complications.COMPLICATION_TYPE_SUNSET: {
+            case CT_SUNRISE:
+            case CT_SUNSET: {
                 var secs = complicationValue(type);
                 return [secs == null ? "--:--" : hhmm(secs / 3600, (secs % 3600) / 60), null];
             }
-            case Complications.COMPLICATION_TYPE_NOTIFICATION_COUNT:
+            case CT_NOTIFICATION_COUNT:
                 return [System.getDeviceSettings().notificationCount.toString(), null];
         }
         var v = complicationValue(type);
@@ -638,24 +660,24 @@ class FaceView extends WatchUi.WatchFace {
         dc.setColor(FG, Graphics.COLOR_TRANSPARENT);
         dc.setPenWidth(px(1));
         switch (type) {
-            case Complications.COMPLICATION_TYPE_STEPS:
+            case CT_STEPS:
                 drawFootprints(dc, x, y - px(1));
                 break;
-            case Complications.COMPLICATION_TYPE_RECOVERY_TIME:
+            case CT_RECOVERY_TIME:
                 drawRecoveryIcon(dc, x, y);
                 break;
-            case Complications.COMPLICATION_TYPE_HEART_RATE:
+            case CT_HEART_RATE:
                 dc.fillCircle(x - px(3), y - px(2), px(3));
                 dc.fillCircle(x + px(3), y - px(2), px(3));
                 dc.fillPolygon([[x - px(6), y - px(1)], [x + px(6), y - px(1)], [x, y + px(5)]]);
                 break;
-            case Complications.COMPLICATION_TYPE_BODY_BATTERY:
+            case CT_BODY_BATTERY:
                 // upright battery with a lightning bolt
                 dc.drawRoundedRectangle(x - px(4), y - px(5), px(9), px(12), px(2));
                 dc.fillRectangle(x - px(1), y - px(7), px(3), px(2));
                 dc.fillPolygon([[x + px(1), y - px(3)], [x - px(2), y + px(1)], [x, y + px(1)], [x - px(1), y + px(5)], [x + px(3), y], [x + px(1), y]]);
                 break;
-            case Complications.COMPLICATION_TYPE_STRESS:
+            case CT_STRESS:
                 // small zig-zag wave
                 dc.drawLine(x - px(7), y + px(1), x - px(4), y + px(1));
                 dc.drawLine(x - px(4), y + px(1), x - px(2), y - px(4));
@@ -663,12 +685,12 @@ class FaceView extends WatchUi.WatchFace {
                 dc.drawLine(x + px(1), y + px(5), x + px(3), y + px(1));
                 dc.drawLine(x + px(3), y + px(1), x + px(7), y + px(1));
                 break;
-            case Complications.COMPLICATION_TYPE_CALORIES:
+            case CT_CALORIES:
                 // flame
                 dc.fillPolygon([[x, y - px(7)], [x + px(4), y - px(2)], [x + px(5), y + px(2)], [x + px(3), y + px(5)], [x - px(3), y + px(5)],
                                 [x - px(5), y + px(2)], [x - px(4), y - px(1)], [x - px(2), y + px(1)]]);
                 break;
-            case Complications.COMPLICATION_TYPE_FLOORS_CLIMBED:
+            case CT_FLOORS_CLIMBED:
                 // stairs
                 dc.setPenWidth(px(2));
                 dc.drawLine(x - px(6), y + px(5), x - px(6), y + px(1));
@@ -678,23 +700,23 @@ class FaceView extends WatchUi.WatchFace {
                 dc.drawLine(x + px(2), y - px(3), x + px(2), y - px(7));
                 dc.drawLine(x + px(2), y - px(7), x + px(6), y - px(7));
                 break;
-            case Complications.COMPLICATION_TYPE_INTENSITY_MINUTES:
+            case CT_INTENSITY_MINUTES:
                 // lightning bolt
                 dc.fillPolygon([[x + px(2), y - px(7)], [x - px(4), y + px(1)], [x, y + px(1)], [x - px(2), y + px(6)], [x + px(4), y - px(2)], [x, y - px(2)]]);
                 break;
-            case Complications.COMPLICATION_TYPE_SUNRISE:
-            case Complications.COMPLICATION_TYPE_SUNSET: {
+            case CT_SUNRISE:
+            case CT_SUNSET: {
                 // half sun on the horizon with a small chevron above
                 dc.drawLine(x - px(7), y + px(4), x + px(8), y + px(4));
                 dc.drawArc(x, y + px(4), px(4), Graphics.ARC_COUNTER_CLOCKWISE, 0, 180);
-                var up = type == Complications.COMPLICATION_TYPE_SUNRISE;
+                var up = type == CT_SUNRISE;
                 var ty = up ? y - px(6) : y - px(3);
                 var dy = px(up ? 2 : -2);
                 dc.drawLine(x - px(2), ty + dy, x, ty);
                 dc.drawLine(x, ty, x + px(2), ty + dy);
                 break;
             }
-            case Complications.COMPLICATION_TYPE_NOTIFICATION_COUNT:
+            case CT_NOTIFICATION_COUNT:
                 // envelope
                 dc.drawRectangle(x - px(6), y - px(4), px(13), px(9));
                 dc.drawLine(x - px(6), y - px(4), x, y + px(1));

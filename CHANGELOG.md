@@ -14,6 +14,7 @@ Store versions and their git tags.
 - The editor's data colour list switches the fēnix wordmark and the digital time on or off.
 - The digital time shows `HH:MM` only. The per-second low-power update and the seconds styles are gone, which saves battery.
 - Existing setups switch to the new looks: the old style numbers now map to the new styles.
+- New devices: fēnix 6, 6S, 6 Pro, 6S Pro, 6X Pro (incl. Sapphire) and fēnix 7, 7S, 7X, 7 Pro, 7S Pro, 7X Pro. They have no watch face editor and show the Classic dial with hairline hands. fēnix 6 support started with #10 by @Qbert222.
 
 ## 1.3.0 (`2026.12.4`)
 

@@ -5,7 +5,7 @@
 <h1 align="center">Hairline</h1>
 
 <p align="center">
-  <b>An analog watch face</b> for the Garmin fēnix 8 / 9 and Enduro 3 / 4, MIP and AMOLED.<br>
+  <b>An analog watch face</b> for the Garmin fēnix 6 / 7 / 8 / 9 and Enduro 3 / 4, MIP and AMOLED.<br>
   Twelve looks, hairline arcs, grey details and a single accent colour.
 </p>
 
@@ -71,7 +71,7 @@ The editor has no option type for showing or hiding elements, so the *data colou
 
 The accent colour tints the seconds hand, the hub, the quarter ticks, the goal marks and the low-battery cells. Fields with a natural range draw a hairline arc: steps and floors (daily goal), intensity minutes (weekly goal), Body Battery and stress (0–100), and recovery (96 h). Defaults are Railway · Hairline, recovery on the left, steps on the right, nothing under the battery, logo and time shown, and orange.
 
-On devices without the editor, such as the fēnix 7, the face simply shows these defaults.
+On the fēnix 6 and 7, which have no editor, the face shows these defaults with the original **Classic** dial (Classic · Hairline).
 
 ## Touch shortcuts
 
@@ -92,10 +92,6 @@ The tap areas are invisible and sit on top of the existing elements. If the firm
 | --- | --- | --- |
 | **Awake** (about 10 s after a wrist turn or button press) | full face, seconds hand | full face, seconds hand |
 | **Low power** | full face, redrawn once a minute, no seconds hand | always-on face: hour marks, outlined hands, date and time, about 2–3 % lit pixels, drifting a few pixels every minute against burn-in |
-
-## fēnix 6 Pro / Sapphire
-
-The `fenix6pro` target uses a reduced 260 px face with bundled bitmap fonts, recovery time and steps, and no native editor or touch shortcuts. While the watch sleeps, the face does not request per-second updates. Other fēnix 6 variants are not included.
 
 ## Build
 
@@ -140,6 +136,7 @@ The Railway and Quartet numerals are Jost Light, rendered per screen size. For t
 ## Notes
 
 - MIP: fēnix 8 Solar and fēnix 9 Pro Solar, 47 mm (260 px) and 51 mm (280 px), plus the Enduro 3 and 4 (280 px, without the fēnix wordmark via `monkey.jungle`). All colours stay inside the 64-colour MIP palette. One-pixel lines are light grey on MIP, because dark grey breaks up into dots on the reflective screen.
+- MIP without the editor: fēnix 6 and 7 incl. S, X and Pro (240, 260 and 280 px), Classic dial only. The fēnix 6 runs Connect IQ 3.4: it has no `Complications` module and allows at most 9 parameters per method, so the face uses its own complication type numbers. fēnix 6 support started with [#10](https://github.com/lennartblom/garmin-watchface/pull/10) by @Qbert222.
 - AMOLED: fēnix 8 / 9 incl. Pro, tactix and quatix, 43 to 51 mm (416–466 px). The layout is designed in 260 px "design pixels" and scaled up with `px()`; on MIP the factor is exactly 1.
 - *fēnix* is a trademark of Garmin.
 
