@@ -9,6 +9,12 @@
   Twelve looks, hairline arcs, grey details and a single accent colour.
 </p>
 
+<p align="center">
+  <a href="https://apps.garmin.com/apps/fe07a3a0-6a51-4399-9967-4356b7ca61a6">
+    <img src="https://img.shields.io/badge/Connect_IQ_Store-Get_Hairline-007CC3?style=for-the-badge&logo=garmin&logoColor=white" alt="Get Hairline in the Garmin Connect IQ Store">
+  </a>
+</p>
+
 ---
 
 ## What's on the dial
