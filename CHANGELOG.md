@@ -2,6 +2,15 @@
 
 Store versions and their git tags.
 
+## 1.5.0 (`2026.12.6`)
+
+**fēnix 6 and fēnix 7.**
+
+- New devices: fēnix 6, 6S, 6 Pro, 6S Pro and 6X Pro (incl. Sapphire), and fēnix 7, 7S, 7X, 7 Pro, 7S Pro and 7X Pro.
+- These watches have no watch face editor, so they show the original Classic dial with hairline hands, recovery time on the left and steps on the right.
+- The fēnix 6 runs Connect IQ 3.4. The face now runs there from the same code as on the fēnix 8 / 9, so the fēnix 6 gets future changes too.
+- Thanks to [@Qbert222](https://github.com/Qbert222) for the fēnix 6 port in [#10](https://github.com/lennartblom/garmin-watch-face-hairline/pull/10), tested on a fēnix 6 Sapphire. It showed exactly what stood in the way.
+
 ## 1.4.0 (`2026.12.5`)
 
 **Twelve new looks.**
@@ -14,7 +23,6 @@ Store versions and their git tags.
 - The editor's data colour list switches the fēnix wordmark and the digital time on or off.
 - The digital time shows `HH:MM` only. The per-second low-power update and the seconds styles are gone, which saves battery.
 - Existing setups switch to the new looks: the old style numbers now map to the new styles.
-- New devices: fēnix 6, 6S, 6 Pro, 6S Pro, 6X Pro (incl. Sapphire) and fēnix 7, 7S, 7X, 7 Pro, 7S Pro, 7X Pro. They have no watch face editor and show the Classic dial with hairline hands. fēnix 6 support started with #10 by @Qbert222.
 
 ## 1.3.0 (`2026.12.4`)
 
