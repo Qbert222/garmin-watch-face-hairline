@@ -16,6 +16,13 @@ fr265.excludeAnnotations = brand
 fr965.excludeAnnotations = brand
 fr57047mm.excludeAnnotations = brand
 fr970.excludeAnnotations = brand
+fr165.excludeAnnotations = brand
+fr165m.excludeAnnotations = brand
+fr265s.excludeAnnotations = brand
+fr57042mm.excludeAnnotations = brand
+fr170.excludeAnnotations = brand
+fr170m.excludeAnnotations = brand
+fr70.excludeAnnotations = brand
 
 # Settings in the Connect IQ phone app for the watches without the on-device
 # editor. The fenix 6 (CIQ 3.4) gets a shorter field list.
@@ -43,3 +50,6 @@ fr255m.resourcePath = $(fr255m.resourcePath);resources-appsettings;resources-app
 fr955.resourcePath = $(fr955.resourcePath);resources-appsettings;resources-appsettings-fenix7
 fr265.resourcePath = $(fr265.resourcePath);resources-appsettings;resources-appsettings-fenix7
 fr965.resourcePath = $(fr965.resourcePath);resources-appsettings;resources-appsettings-fenix7
+fr165.resourcePath = $(fr165.resourcePath);resources-appsettings;resources-appsettings-fenix7
+fr165m.resourcePath = $(fr165m.resourcePath);resources-appsettings;resources-appsettings-fenix7
+fr265s.resourcePath = $(fr265s.resourcePath);resources-appsettings;resources-appsettings-fenix7

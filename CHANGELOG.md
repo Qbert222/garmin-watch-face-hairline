@@ -2,6 +2,15 @@
 
 Store versions and their git tags.
 
+## 1.10.0 (`2026.12.12`)
+
+**More Forerunners: 390 and 360 px screens.**
+
+- Seven more Forerunner models, again without the FĒNIX wordmark. The dial numerals now also come in sizes for 390 and 360 px screens; everything else on the face already scaled with the screen.
+- Forerunner 170, 170 Music, 70 and 570 42mm (AMOLED, 390 px): set up on the watch in the built-in watch face editor.
+- Forerunner 165 and 165 Music (AMOLED, 390 px) and 265S (AMOLED, 360 px): settings in the Connect IQ phone app with the same options as the fēnix 7.
+- No changes on the other watches.
+
 ## 1.9.0 (`2026.12.11`)
 
 **Forerunner support.**

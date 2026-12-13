@@ -66,7 +66,7 @@ Each dial also comes as a **week style** with hairline hands (Railway · Week, Q
 
 ## Customise on the watch
 
-The face supports the **native on-device watch face editor** of the fēnix 8 / 9, Enduro 4 and Forerunner 570 / 970 (Connect IQ API 5.1+). You don't need the Connect IQ phone app for this. To open it, long-press the watch face, choose *Watch Face*, pick Hairline and choose *Customise*. You can save up to four configurations as separate faces.
+The face supports the **native on-device watch face editor** of the fēnix 8 / 9, Enduro 4 and Forerunner 70 / 170 / 570 / 970 (Connect IQ API 5.1+). You don't need the Connect IQ phone app for this. To open it, long-press the watch face, choose *Watch Face*, pick Hairline and choose *Customise*. You can save up to four configurations as separate faces.
 
 | Option | Choices |
 | --- | --- |
@@ -152,7 +152,8 @@ The Railway and Quartet numerals are Jost Light, rendered per screen size. For t
 - MIP: fēnix 8 Solar and fēnix 9 Pro Solar, 47 mm (260 px) and 51 mm (280 px), plus the Enduro 3 and 4 (280 px, without the fēnix wordmark via `monkey.jungle`). All colours stay inside the 64-colour MIP palette. One-pixel lines are light grey on MIP, because dark grey breaks up into dots on the reflective screen.
 - MIP without the editor: fēnix 6 and 7 incl. S, X and Pro (240, 260 and 280 px), Classic dial only. The fēnix 6 runs Connect IQ 3.4: it has no `Complications` module and allows at most 9 parameters per method, so the face uses its own complication type numbers. fēnix 6 support started with [#10](https://github.com/lennartblom/garmin-watchface/pull/10) by @Qbert222.
 - AMOLED: fēnix 8 / 9 incl. Pro, tactix and quatix, 43 to 51 mm (416–466 px). The layout is designed in 260 px "design pixels" and scaled up with `px()`; on MIP the factor is exactly 1.
-- Forerunner, without the wordmark: 570 47mm and 970 (454 px) use the editor; 255 / 255 Music / 955 (260 px), 265 (416 px) and 965 (454 px) get the fēnix 7 settings; 245 / 245 Music / 645 Music / 745 / 945 / 945 LTE (240 px) get the fēnix 6 settings. Models with other screen sizes (165, 170, 70, 570 42mm, 265S, 255S) are not included, the face has no fonts for them.
+- Forerunner, without the wordmark: 570 42mm / 47mm, 970, 170 / 170 Music and 70 (390 / 454 px) use the editor; 255 / 255 Music / 955 (260 px), 165 / 165 Music (390 px), 265S (360 px), 265 (416 px) and 965 (454 px) get the fēnix 7 settings; 245 / 245 Music / 645 Music / 745 / 945 / 945 LTE (240 px) get the fēnix 6 settings. The 255S (218 px) is not included, the face has no numerals for that size.
+- Dial numerals for a new screen size: `python tools/make_font.py Jost[wght].ttf <size> 0123456789 resources-round-NxN/fonts/dial_light Light`, with sizes 23 and 16 scaled by N / 260 (390 px: 35 and 24).
 - *fēnix* is a trademark of Garmin.
 
 ## License

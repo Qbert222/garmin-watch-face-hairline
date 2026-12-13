@@ -6,11 +6,11 @@ Copy-paste texts for the store submission form.
 | --- | --- |
 | App name | Hairline |
 | App type | Watch face |
-| Version | 1.9.0 |
+| Version | 1.10.0 |
 | Package | `bin/Hairline.iq` (built with `tools/build.sh`) |
 | Price | Free |
 | Category | Watch face |
-| Devices | fēnix 6 / 7 / 8 / 9 (MIP and AMOLED), Enduro 3 / 4, Forerunner 245 / 255 / 265 / 570 / 645 / 745 / 945 / 955 / 965 / 970 — see `manifest.xml` |
+| Devices | fēnix 6 / 7 / 8 / 9 (MIP and AMOLED), Enduro 3 / 4, Forerunner 70 / 165 / 170 / 245 / 255 / 265 / 265S / 570 / 645 / 745 / 945 / 955 / 965 / 970 — see `manifest.xml` |
 | Images | `cover-500x500.png`, `hero-1440x720.png`, `screen-1…5-*.png` (all in this folder) |
 
 Screenshots, in this order:
@@ -51,7 +51,7 @@ AMOLED
 • The seconds hand appears only while the watch is awake, on MIP and AMOLED
 
 CUSTOMISE
-fēnix 8 / 9, Enduro 3 / 4 and Forerunner 570 / 970: everything is set on the watch in the built-in watch face editor, no phone app needed. Long-press the watch face, choose Watch Face, select Hairline and choose Customise. You can save up to four configurations as separate faces.
+fēnix 8 / 9, Enduro 3 / 4 and Forerunner 70 / 170 / 570 / 970: everything is set on the watch in the built-in watch face editor, no phone app needed. Long-press the watch face, choose Watch Face, select Hairline and choose Customise. You can save up to four configurations as separate faces.
 • Style: the sixteen looks
 • Data 1, 2 and 3: the three fields
 • Accent colour
@@ -62,12 +62,11 @@ The fēnix 6 and the Forerunner 245 / 645 / 745 / 945 leave out the week styles 
 
 Free, no ads, no data leaves the watch. Source code and changelog: github.com/lennartblom/garmin-watch-face-hairline
 
-**What's new (1.9.0)**
+**What's new (1.10.0)**
 
-• Forerunner support: 245, 245 Music, 255, 255 Music, 265, 570 47mm, 645 Music, 745, 945, 945 LTE, 955, 965 and 970
-• Forerunner 570 / 970: set up on the watch in the watch face editor; the other Forerunners in the Connect IQ app
-• The Forerunners show the face without the fēnix wordmark
-• No changes on the fēnix and Enduro
+• More Forerunners: 70, 165, 165 Music, 170, 170 Music, 265S and 570 42mm
+• Forerunner 70 / 170 / 570 42mm: set up on the watch in the watch face editor; 165 and 265S in the Connect IQ app
+• No changes on the other watches
 
 ## Deutsch
 
@@ -99,7 +98,7 @@ AMOLED
 • Der Sekundenzeiger erscheint nur, solange die Uhr wach ist, auf MIP und AMOLED
 
 ANPASSEN
-fēnix 8 / 9, Enduro 3 / 4 und Forerunner 570 / 970: alles direkt auf der Uhr im eingebauten Watchface-Editor, ohne Handy-App. Zifferblatt gedrückt halten, Watchface wählen, Hairline auswählen und Anpassen. Bis zu vier Konfigurationen lassen sich als eigene Zifferblätter speichern.
+fēnix 8 / 9, Enduro 3 / 4 und Forerunner 70 / 170 / 570 / 970: alles direkt auf der Uhr im eingebauten Watchface-Editor, ohne Handy-App. Zifferblatt gedrückt halten, Watchface wählen, Hairline auswählen und Anpassen. Bis zu vier Konfigurationen lassen sich als eigene Zifferblätter speichern.
 • Stil: die sechzehn Looks
 • Daten 1, 2 und 3: die drei Felder
 • Akzentfarbe
@@ -110,12 +109,11 @@ Die fēnix 6 und die Forerunner 245 / 645 / 745 / 945 haben keine Wochen-Stile u
 
 Kostenlos, ohne Werbung, keine Daten verlassen die Uhr. Quellcode und Changelog: github.com/lennartblom/garmin-watch-face-hairline
 
-**Neu in 1.9.0**
+**Neu in 1.10.0**
 
-• Forerunner-Unterstützung: 245, 245 Music, 255, 255 Music, 265, 570 47mm, 645 Music, 745, 945, 945 LTE, 955, 965 und 970
-• Forerunner 570 / 970: Einstellungen direkt auf der Uhr im Watchface-Editor; die übrigen Forerunner in der Connect IQ App
-• Auf den Forerunnern erscheint das Zifferblatt ohne fēnix-Schriftzug
-• Keine Änderungen auf fēnix und Enduro
+• Weitere Forerunner: 70, 165, 165 Music, 170, 170 Music, 265S und 570 42mm
+• Forerunner 70 / 170 / 570 42mm: Einstellungen direkt auf der Uhr im Watchface-Editor; 165 und 265S in der Connect IQ App
+• Keine Änderungen auf den anderen Uhren
 
 ## Notes for the review
 
