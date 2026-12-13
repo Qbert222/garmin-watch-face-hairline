@@ -21,6 +21,7 @@
             <listEntry value="21">@Strings.FieldRecovery</listEntry>
             <listEntry value="2">@Strings.FieldSteps</listEntry>
             <listEntry value="18">@Strings.FieldHeartRate</listEntry>
+            <listEntry value="1">@Strings.FieldBattery</listEntry>
             <listEntry value="3">@Strings.FieldCalories</listEntry>
             <listEntry value="4">@Strings.FieldFloors</listEntry>
             <listEntry value="5">@Strings.FieldIntensity</listEntry>
@@ -33,6 +34,7 @@
             <listEntry value="21">@Strings.FieldRecovery</listEntry>
             <listEntry value="2">@Strings.FieldSteps</listEntry>
             <listEntry value="18">@Strings.FieldHeartRate</listEntry>
+            <listEntry value="1">@Strings.FieldBattery</listEntry>
             <listEntry value="3">@Strings.FieldCalories</listEntry>
             <listEntry value="4">@Strings.FieldFloors</listEntry>
             <listEntry value="5">@Strings.FieldIntensity</listEntry>
@@ -63,6 +65,10 @@
             <listEntry value="10066329">@Strings.ShowLogo</listEntry>
             <listEntry value="8947848">@Strings.ShowTime</listEntry>
             <listEntry value="5592405">@Strings.ShowNone</listEntry>
+            <listEntry value="16733440">@Strings.ShowBothArcs</listEntry>
+            <listEntry value="16733441">@Strings.ShowLogoArcs</listEntry>
+            <listEntry value="16733442">@Strings.ShowTimeArcs</listEntry>
+            <listEntry value="16733443">@Strings.ShowNoneArcs</listEntry>
         </settingConfig>
     </setting>
 </settings>

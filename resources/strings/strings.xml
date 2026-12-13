@@ -23,6 +23,10 @@
     <string id="ShowLogo">Logo only</string>
     <string id="ShowTime">Time only</string>
     <string id="ShowNone">No logo, no time</string>
+    <string id="ShowBothArcs">Logo + time · coloured arcs</string>
+    <string id="ShowLogoArcs">Logo only · coloured arcs</string>
+    <string id="ShowTimeArcs">Time only · coloured arcs</string>
+    <string id="ShowNoneArcs">No logo, no time · coloured arcs</string>
 
     <string id="ColorOrange">Orange</string>
     <string id="ColorRed">Red</string>
@@ -36,7 +40,7 @@
     <string id="SetRight">Data field 2 (right)</string>
     <string id="SetTop">Data field 3 (under the battery)</string>
     <string id="SetAccent">Accent colour</string>
-    <string id="SetShow">Logo and time</string>
+    <string id="SetShow">Logo, time and arcs</string>
 
     <string id="FieldRecovery">Recovery time</string>
     <string id="FieldSteps">Steps</string>
@@ -49,7 +53,8 @@
     <string id="FieldSunrise">Sunrise</string>
     <string id="FieldSunset">Sunset</string>
     <string id="FieldNotifications">Notifications</string>
-    <string id="FieldBatteryDays">Battery days</string>
+    <string id="FieldBatteryDays">Battery arc and days</string>
+    <string id="FieldBattery">Battery %</string>
     <string id="FieldSolar">Solar input</string>
     <string id="FieldTemperature">Temperature</string>
     <string id="FieldEmpty">Empty</string>

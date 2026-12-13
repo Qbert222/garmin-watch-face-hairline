@@ -49,6 +49,9 @@ class FaceView extends WatchUi.WatchFace {
     // Styles 13 to 16: each dial with the hairline hands and the week on an
     // arc around the 6 (not on the fenix 6, which cannot turn text).
     const WEEK_STYLES = 13;
+    // Battery arc over the 12 (radius as a fraction of the screen radius),
+    // shown when data field 3 is set to the battery.
+    const BATTERY_ARC_R = 0.58;
     // Week arc: degrees between two letters (10, so Monday sits under the
     // 7, Thursday under the 6 and Sunday under the 5) and the letter size
     // in design pixels.
@@ -74,11 +77,14 @@ class FaceView extends WatchUi.WatchFace {
     const CT_SOLAR_INPUT = 37;
     const CT_CURRENT_TEMPERATURE = 38;
     // The editor's "data colour" list doubles as a switch for the wordmark
-    // and the small digital time; each entry is a distinct grey.
+    // and the small digital time; each entry is a distinct grey. The same
+    // four again in orange tints also draw the progress bands of the arcs
+    // in the accent colour.
     const SHOW_BOTH = 0xAAAAAA;
     const SHOW_LOGO = 0x999999;
     const SHOW_TIME = 0x888888;
     const SHOW_NONE = 0x555555;
+    const SHOW_ARCS = 0xFF5500; // + 0 both, 1 logo, 2 time, 3 none
 
     // Stat numbers: 0 = Rajdhani (technical), 1 = Jost (like the wordmark).
     const STAT_FONT = 1;
@@ -105,6 +111,7 @@ class FaceView extends WatchUi.WatchFace {
     private var _week as VectorFont?;
     private var _showLogo as Boolean = true;
     private var _showTime as Boolean = true;
+    private var _arcsAccent as Boolean = false;
     // Complication type per slot, or null for an empty slot.
     private var _left as Number? = CT_RECOVERY_TIME as Number;
     private var _right as Number? = CT_STEPS as Number;
@@ -179,6 +186,10 @@ class FaceView extends WatchUi.WatchFace {
     }
 
     private function applyShow(code as Number) as Void {
+        _arcsAccent = code >= SHOW_ARCS && code <= SHOW_ARCS + 3;
+        if (_arcsAccent) {
+            code = [SHOW_BOTH, SHOW_LOGO, SHOW_TIME, SHOW_NONE][code - SHOW_ARCS];
+        }
         _showLogo = code == SHOW_BOTH || code == SHOW_LOGO;
         _showTime = code == SHOW_BOTH || code == SHOW_TIME;
     }
@@ -296,9 +307,16 @@ class FaceView extends WatchUi.WatchFace {
 
         // Battery under the 12; with a readout under it the stack battery /
         // readout / wordmark spreads out a little to stay on the centre line.
+        // With data field 3 set to the battery, the battery becomes an arc
+        // over the 12 and its value takes the place of the battery symbol.
         var by = cy - (r * 0.40).toNumber();
-        var top = _top != null;
-        if (top) {
+        var top = _top != null && _top != CT_BATTERY;
+        if (_top == CT_BATTERY) {
+            drawBatteryArc(dc, cx, cy, r);
+            if (_editingSlot != SLOT_TOP) {
+                drawTop(dc);
+            }
+        } else if (top) {
             drawBattery(dc, cx, by - px(7));
             if (_editingSlot != SLOT_TOP) {
                 drawTop(dc);
@@ -527,7 +545,7 @@ class FaceView extends WatchUi.WatchFace {
     // its round caps ran past the goal mark).
     // startClock/span are clock degrees (0 = 12 o'clock, clockwise).
     private function drawGauge(dc as Dc, cx as Number, cy as Number, rad as Float,
-                               startClock as Number, span as Number, frac as Float) as Void {
+                               startClock as Number, span as Number, frac as Float, color as Number) as Void {
         var ri = rad.toNumber();
         var startG = norm(90 - startClock);
 
@@ -548,7 +566,7 @@ class FaceView extends WatchUi.WatchFace {
         if (frac * span < 1.0) {
             return;
         }
-        dc.setColor(FG, Graphics.COLOR_TRANSPARENT);
+        dc.setColor(color, Graphics.COLOR_TRANSPARENT);
         band(dc, cx, cy, rad, startClock, startClock + span * frac, 3 * _k);
     }
 
@@ -591,7 +609,8 @@ class FaceView extends WatchUi.WatchFace {
         var r = (s.screenWidth < s.screenHeight ? s.screenWidth : s.screenHeight) / 2;
         var off = (r * 0.40).toNumber();
         if (slot == SLOT_TOP) {
-            return [s.screenWidth / 2, s.screenHeight / 2 - off + px(5)];
+            // the battery value replaces the battery symbol when it is an arc
+            return [s.screenWidth / 2, s.screenHeight / 2 - off + (_top == CT_BATTERY ? 0 : px(5))];
         }
         return [s.screenWidth / 2 + (slot == SLOT_LEFT ? -off : off), s.screenHeight / 2];
     }
@@ -655,8 +674,11 @@ class FaceView extends WatchUi.WatchFace {
         var data = fieldData(type);
         var frac = data[1];
         if (frac != null) {
-            // right arc hugs the 3 (70 -> 110), left arc the 9 (250 -> 290)
-            drawGauge(dc, w / 2, h / 2, r * 0.61, slot == SLOT_LEFT ? 250 : 70, 40, frac as Float);
+            // right arc hugs the 3 (70 -> 110), left arc the 9 (250 -> 290);
+            // a battery at 20 % and below in the accent colour
+            var low = type == CT_BATTERY && (frac as Float) <= 0.2;
+            drawGauge(dc, w / 2, h / 2, r * 0.61, slot == SLOT_LEFT ? 250 : 70, 40, frac as Float,
+                      (_arcsAccent || low) ? _accent : FG);
         }
         drawIcon(dc, type, c[0], c[1] - px(9));
         drawStat(dc, c[0], c[1] + px(7), data[0] as String);
@@ -710,6 +732,11 @@ class FaceView extends WatchUi.WatchFace {
             }
             case CT_NOTIFICATION_COUNT:
                 return [System.getDeviceSettings().notificationCount.toString(), null];
+            case CT_BATTERY: {
+                // left or right: percent with its arc (at the top: days)
+                var pct = System.getSystemStats().battery;
+                return [pct.toNumber().toString() + "%", pct / 100.0];
+            }
         }
         var v = complicationValue(type);
         return [v == null ? "--" : v.toString(), null];
@@ -782,6 +809,16 @@ class FaceView extends WatchUi.WatchFace {
                 dc.fillPolygon([[x, y - px(7)], [x + px(4), y - px(2)], [x + px(5), y + px(2)], [x + px(3), y + px(5)], [x - px(3), y + px(5)],
                                 [x - px(5), y + px(2)], [x - px(4), y - px(1)], [x - px(2), y + px(1)]]);
                 break;
+            case CT_BATTERY: {
+                // battery on its side, filled to the charge
+                dc.drawRoundedRectangle(x - px(7), y - px(4), px(13), px(9), px(2));
+                dc.fillRectangle(x + px(6), y - px(2), px(2), px(5));
+                var fill = (px(9) * System.getSystemStats().battery / 100.0 + 0.5).toNumber();
+                if (fill > 0) {
+                    dc.fillRectangle(x - px(5), y - px(2), fill, px(5));
+                }
+                break;
+            }
             case CT_FLOORS_CLIMBED:
                 // stairs
                 dc.setPenWidth(px(2));
@@ -874,6 +911,14 @@ class FaceView extends WatchUi.WatchFace {
 
     // Slim horizontal pill with a small nub and four cells inside;
     // the cells turn to the accent colour when the battery runs low.
+    // Battery arc: hairline track over the 12 (335 to 25 clock degrees) with
+    // the charge as a band like the field gauges; in the accent colour at
+    // 20 % and below, as the battery symbol does, or always with coloured arcs.
+    private function drawBatteryArc(dc as Dc, cx as Number, cy as Number, r as Number) as Void {
+        var pct = System.getSystemStats().battery;
+        drawGauge(dc, cx, cy, r * BATTERY_ARC_R, 335, 50, pct / 100.0, (_arcsAccent || pct <= 20) ? _accent : FG);
+    }
+
     private function drawBattery(dc as Dc, x as Number, y as Number) as Void {
         var pct = System.getSystemStats().battery;
         var bw = px(23);
