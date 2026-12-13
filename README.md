@@ -6,7 +6,7 @@
 
 <p align="center">
   <b>An analog watch face</b> for the Garmin fēnix 6 / 7 / 8 / 9 and Enduro 3 / 4, MIP and AMOLED.<br>
-  Twelve looks, hairline arcs, grey details and a single accent colour.
+  Sixteen looks, hairline arcs, grey details and a single accent colour.
 </p>
 
 <p align="center">
@@ -23,15 +23,18 @@
 
 | Element | Details |
 | --- | --- |
-| **Dial and hands** | Twelve looks, see below. The seconds hand, in the accent colour, appears only while the watch is awake. |
+| **Dial and hands** | Sixteen looks, see below. The seconds hand, in the accent colour, appears only while the watch is awake. |
 | **Data fields** (left and right) | Recovery time (`18h`) and steps (`7428`, `12.6k`) by default; other values can be chosen in the editor. Each field has an icon, and fields with a range get a hairline arc whose end mark lights up in the accent colour once the goal is reached. |
 | **Battery** | A minimal four-cell pill with no percentage. The cells take the accent colour at 20 % or less. A small readout underneath is optional: battery days, solar input, temperature, sunrise, sunset or notifications. |
-| **Date** | The weekday written out in full (English or German), then `2026 Dec 11`. |
+| **Date** | The weekday written out, then the date in the order of the watch's language: `Dec 13 2026`, `13. Dez 2026`, `13 déc. 2026`. English and German weekdays are spelled out in full, other languages use the watch's own name. Where the face's fonts cannot draw the language (Russian on the fēnix 6; Chinese, Japanese, Korean, Hebrew, Arabic, Thai), weekday and month are in English. |
+| **Week** (week styles) | The initials of the week on an arc around the 6, Monday under the 7, Sunday under the 5, today in the accent colour. The date then shows only `DEC 13`. |
 | **Digital time** | A small `HH:MM` line under the date. It can be hidden, as can the fēnix wordmark. |
 
 ## Looks
 
 Four dials combined with three hand styles, picked as the *style* in the watch face editor. The default is Railway · Hairline.
+
+Each dial also comes as a **week style** with hairline hands (Railway · Week, Quartet · Week, Batons · Week, Classic · Week): the week runs around the 6 between the numerals and the ticks. To make room, Railway moves its hour marks at 5, 6 and 7 into the track and Quartet shortens its batons at 5 and 7.
 
 | Dial | |
 | --- | --- |
@@ -67,7 +70,7 @@ The face supports the **native on-device watch face editor** of the fēnix 8 / 9
 
 | Option | Choices |
 | --- | --- |
-| **Style** | The twelve looks: Railway, Quartet, Batons or Classic, each with Dauphine, Hairline or Floating hands |
+| **Style** | The sixteen looks: Railway, Quartet, Batons or Classic, each with Dauphine, Hairline or Floating hands, or as a week style with hairline hands |
 | **Data fields 1 and 2** (left and right) | Recovery time · Steps · Heart rate · Body Battery · Stress · Calories · Floors climbed · Intensity minutes · Sunrise · Sunset · Notifications · *empty* (the unnamed last entry) |
 | **Data field 3** (under the battery) | *empty* (default) · Battery (shows battery days) · Solar input · Temperature · Sunrise · Sunset · Notifications |
 | **Accent colour** | Orange (default) · Red · Amber · Green · Blue · Violet |
@@ -81,7 +84,7 @@ The accent colour tints the seconds hand, the hub, the quarter ticks, the goal m
 
 The fēnix 6 and 7 have no on-device editor. There the same options are in the **Connect IQ phone app** (*My Device → Hairline → Settings*). Without changes they show the original **Classic** dial with hairline hands.
 
-The fēnix 7 offers the full list above. The fēnix 6 (Connect IQ 3.4) has no complications, so it leaves out Body Battery, stress, sunrise and sunset, solar input and temperature.
+The fēnix 7 offers the full list above. The fēnix 6 (Connect IQ 3.4) has no complications, so it leaves out Body Battery, stress, sunrise and sunset, solar input and temperature. It cannot turn text either, so it does not offer the week styles.
 
 ## Touch shortcuts
 

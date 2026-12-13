@@ -2,6 +2,18 @@
 
 Store versions and their git tags.
 
+## 1.7.0 (`2026.12.8`)
+
+**Week styles, and the date in your language.**
+
+- Four new styles, one per dial, with hairline hands: Railway · Week, Quartet · Week, Batons · Week and Classic · Week. The week runs as initials on an arc around the 6, between the numerals and the ticks: Monday under the 7, Sunday under the 5, today in the accent colour. The date above then shows only `DEC 13`.
+- To make room, Railway moves its hour marks at 5, 6 and 7 into the track and Quartet shortens its batons at 5 and 7. This applies to the week styles only, the other twelve looks are unchanged.
+- Pick them as the style in the watch face editor (fēnix 8 / 9, Enduro 3 / 4) or in the Connect IQ app (fēnix 7). The fēnix 6 cannot turn text, so it does not offer them.
+- The date follows the order of the watch's language: `Dec 13 2026` in English, `13. Dez 2026` in German, `13 déc. 2026` in all others, instead of `2026 Dec 13`. This also applies to the AMOLED always-on face.
+- In languages other than English and German, the watch now supplies the weekday name (for example French `Dim`), instead of English.
+- Where the face's fonts cannot draw the watch's language (Russian on the fēnix 6; Chinese, Japanese, Korean, Hebrew, Arabic and Thai on all watches), weekday and month are shown in English. Before, the month showed as boxes.
+- Existing setups keep their look: styles 1 to 12 keep their numbers.
+
 ## 1.6.0 (`2026.12.7`)
 
 **Settings for the fēnix 6 and fēnix 7.**
