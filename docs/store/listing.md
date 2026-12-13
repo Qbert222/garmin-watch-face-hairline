@@ -6,11 +6,11 @@ Copy-paste texts for the store submission form.
 | --- | --- |
 | App name | Hairline |
 | App type | Watch face |
-| Version | 1.8.1 |
+| Version | 1.9.0 |
 | Package | `bin/Hairline.iq` (built with `tools/build.sh`) |
 | Price | Free |
 | Category | Watch face |
-| Devices | fēnix 6 / 7 / 8 / 9 (MIP and AMOLED), Enduro 3 / 4 — see `manifest.xml` |
+| Devices | fēnix 6 / 7 / 8 / 9 (MIP and AMOLED), Enduro 3 / 4, Forerunner 245 / 255 / 265 / 570 / 645 / 745 / 945 / 955 / 965 / 970 — see `manifest.xml` |
 | Images | `cover-500x500.png`, `hero-1440x720.png`, `screen-1…5-*.png` (all in this folder) |
 
 Screenshots, in this order:
@@ -27,9 +27,9 @@ Screenshots, in this order:
 
 A calm analog watch face with sixteen looks, the days of the week, hairline arcs, three data fields and six accent colours.
 
-**Description** (2440 of 4000 characters)
+**Description** (2546 of 4000 characters)
 
-Hairline is a calm, dark analog watch face for MIP and AMOLED: fine hairline arcs, grey details and a single accent colour. For the fēnix 6, 7, 8 and 9 and the Enduro 3 and 4.
+Hairline is a calm, dark analog watch face for MIP and AMOLED: fine hairline arcs, grey details and a single accent colour. For the fēnix 6, 7, 8 and 9, the Enduro 3 and 4 and many Forerunners.
 
 LOOKS
 • Sixteen looks: four dials (Railway, Quartet, Batons, Classic) with three hand styles (Dauphine, Hairline, Floating)
@@ -51,23 +51,23 @@ AMOLED
 • The seconds hand appears only while the watch is awake, on MIP and AMOLED
 
 CUSTOMISE
-fēnix 8 / 9 and Enduro 3 / 4: everything is set on the watch in the built-in watch face editor, no phone app needed. Long-press the watch face, choose Watch Face, select Hairline and choose Customise. You can save up to four configurations as separate faces.
+fēnix 8 / 9, Enduro 3 / 4 and Forerunner 570 / 970: everything is set on the watch in the built-in watch face editor, no phone app needed. Long-press the watch face, choose Watch Face, select Hairline and choose Customise. You can save up to four configurations as separate faces.
 • Style: the sixteen looks
 • Data 1, 2 and 3: the three fields
 • Accent colour
 • Data colour: logo and time, logo only, time only, or neither; each also with coloured arcs
 
-fēnix 6 / 7: the same options are in the Connect IQ app on your phone under My Device → Hairline → Settings. Without changes the face shows the Classic dial with hairline hands.
-The fēnix 6 leaves out the week styles and the Body Battery, stress, sunrise, sunset, solar and temperature fields.
+fēnix 6 / 7 and the other Forerunners: the same options are in the Connect IQ app on your phone under My Device → Hairline → Settings. Without changes the face shows the Classic dial with hairline hands.
+The fēnix 6 and the Forerunner 245 / 645 / 745 / 945 leave out the week styles and the Body Battery, stress, sunrise, sunset, solar and temperature fields.
 
 Free, no ads, no data leaves the watch. Source code and changelog: github.com/lennartblom/garmin-watch-face-hairline
 
-**What's new (1.8.1, same as 1.8.0)**
+**What's new (1.9.0)**
 
-• Battery arc: choose the battery as data field 3 and the battery symbol becomes an arc over the 12, with the days left
-• The battery in percent, with its own arc, is now also a choice for the left and right data fields
-• Coloured arcs: four new data colour entries draw the progress bars of all arcs in your accent colour
-• Your current setup stays as it is
+• Forerunner support: 245, 245 Music, 255, 255 Music, 265, 570 47mm, 645 Music, 745, 945, 945 LTE, 955, 965 and 970
+• Forerunner 570 / 970: set up on the watch in the watch face editor; the other Forerunners in the Connect IQ app
+• The Forerunners show the face without the fēnix wordmark
+• No changes on the fēnix and Enduro
 
 ## Deutsch
 
@@ -77,7 +77,7 @@ Ein ruhiges Analog-Zifferblatt mit sechzehn Looks, den Wochentagen, feinen Böge
 
 **Beschreibung** (2619 von 4000 Zeichen)
 
-Hairline ist ein ruhiges, dunkles Analog-Zifferblatt für MIP und AMOLED: feine Bögen, graue Details und eine einzige Akzentfarbe. Für die fēnix 6, 7, 8 und 9 und die Enduro 3 und 4.
+Hairline ist ein ruhiges, dunkles Analog-Zifferblatt für MIP und AMOLED: feine Bögen, graue Details und eine einzige Akzentfarbe. Für die fēnix 6, 7, 8 und 9, die Enduro 3 und 4 und viele Forerunner.
 
 LOOKS
 • Sechzehn Looks: vier Zifferblätter (Railway, Quartett, Stäbe, Klassisch) mit drei Zeigerformen (Dauphine, Hairline, Schwebend)
@@ -99,26 +99,26 @@ AMOLED
 • Der Sekundenzeiger erscheint nur, solange die Uhr wach ist, auf MIP und AMOLED
 
 ANPASSEN
-fēnix 8 / 9 und Enduro 3 / 4: alles direkt auf der Uhr im eingebauten Watchface-Editor, ohne Handy-App. Zifferblatt gedrückt halten, Watchface wählen, Hairline auswählen und Anpassen. Bis zu vier Konfigurationen lassen sich als eigene Zifferblätter speichern.
+fēnix 8 / 9, Enduro 3 / 4 und Forerunner 570 / 970: alles direkt auf der Uhr im eingebauten Watchface-Editor, ohne Handy-App. Zifferblatt gedrückt halten, Watchface wählen, Hairline auswählen und Anpassen. Bis zu vier Konfigurationen lassen sich als eigene Zifferblätter speichern.
 • Stil: die sechzehn Looks
 • Daten 1, 2 und 3: die drei Felder
 • Akzentfarbe
 • Datenfarbe: Logo und Uhrzeit, nur Logo, nur Uhrzeit oder keins davon; jeweils auch mit farbigen Bögen
 
-fēnix 6 / 7: dieselben Optionen gibt es in der Connect IQ App auf dem Handy unter Mein Gerät → Hairline → Einstellungen. Ohne Änderungen zeigen sie das klassische Zifferblatt mit Hairline-Zeigern.
-Die fēnix 6 hat keine Wochen-Stile und keine Felder für Body Battery, Stress, Sonnenaufgang, Sonnenuntergang, Solar und Temperatur.
+fēnix 6 / 7 und die übrigen Forerunner: dieselben Optionen gibt es in der Connect IQ App auf dem Handy unter Mein Gerät → Hairline → Einstellungen. Ohne Änderungen zeigen sie das klassische Zifferblatt mit Hairline-Zeigern.
+Die fēnix 6 und die Forerunner 245 / 645 / 745 / 945 haben keine Wochen-Stile und keine Felder für Body Battery, Stress, Sonnenaufgang, Sonnenuntergang, Solar und Temperatur.
 
 Kostenlos, ohne Werbung, keine Daten verlassen die Uhr. Quellcode und Changelog: github.com/lennartblom/garmin-watch-face-hairline
 
-**Neu in 1.8.1 (wie 1.8.0)**
+**Neu in 1.9.0**
 
-• Akkubogen: Akku als Datenfeld 3 wählen, dann wird aus dem Akku-Symbol ein Bogen über der 12, mit den Resttagen
-• Akku in Prozent mit eigenem Bogen jetzt auch für das linke und rechte Datenfeld
-• Farbige Bögen: vier neue Einträge bei der Datenfarbe zeichnen die Fortschrittsbalken aller Bögen in deiner Akzentfarbe
-• Deine bisherigen Einstellungen bleiben, wie sie sind
+• Forerunner-Unterstützung: 245, 245 Music, 255, 255 Music, 265, 570 47mm, 645 Music, 745, 945, 945 LTE, 955, 965 und 970
+• Forerunner 570 / 970: Einstellungen direkt auf der Uhr im Watchface-Editor; die übrigen Forerunner in der Connect IQ App
+• Auf den Forerunnern erscheint das Zifferblatt ohne fēnix-Schriftzug
+• Keine Änderungen auf fēnix und Enduro
 
 ## Notes for the review
 
 - Fonts: Garmin system vector fonts on device; bundled fallbacks Barlow Condensed, Jost and Rajdhani are under the SIL Open Font License (licence files in `resources/fonts/`).
 - Permission `ComplicationSubscriber` is used to read the selected data fields and to open the matching native view on tap.
-- The fēnix 6 / 7 have no on-device editor; their settings are in the Connect IQ app.
+- The fēnix 6 / 7 and most Forerunners have no on-device editor; their settings are in the Connect IQ app.

@@ -1,6 +1,6 @@
 <?xml version="1.0"?>
 <iq:manifest version="3" xmlns:iq="http://www.garmin.com/xml/connectiq">
-    <iq:application id="2de02fc61eb540379e1674e3b11c3b4d" type="watchface" name="@Strings.AppName" entry="FaceApp" launcherIcon="@Drawables.LauncherIcon" minApiLevel="3.2.0" version="1.8.1">
+    <iq:application id="2de02fc61eb540379e1674e3b11c3b4d" type="watchface" name="@Strings.AppName" entry="FaceApp" launcherIcon="@Drawables.LauncherIcon" minApiLevel="3.2.0" version="1.9.0">
         <iq:products>
             <!-- MIP without the editor (Connect IQ 3.4 / 5.2): Classic dial, 240 / 260 / 280 px -->
             <iq:product id="fenix6"/>
@@ -32,6 +32,23 @@
             <iq:product id="fenix9pro43mm"/>
             <iq:product id="fenix9pro47mm"/>
             <iq:product id="fenix9pro51mm"/>
+            <!-- Forerunner on the same screen sizes, without the FĒNIX wordmark.
+                 MIP 240 px, Connect IQ 3.2 - 3.4: settings like the fenix 6 -->
+            <iq:product id="fr245"/>
+            <iq:product id="fr245m"/>
+            <iq:product id="fr645m"/>
+            <iq:product id="fr745"/>
+            <iq:product id="fr945"/>
+            <iq:product id="fr945lte"/>
+            <!-- Connect IQ 5.2, no editor: settings like the fenix 7 (MIP 260, AMOLED 416 / 454) -->
+            <iq:product id="fr255"/>
+            <iq:product id="fr255m"/>
+            <iq:product id="fr955"/>
+            <iq:product id="fr265"/>
+            <iq:product id="fr965"/>
+            <!-- AMOLED 454 px with the on-device editor -->
+            <iq:product id="fr57047mm"/>
+            <iq:product id="fr970"/>
         </iq:products>
         <iq:permissions>
             <iq:uses-permission id="ComplicationSubscriber"/>

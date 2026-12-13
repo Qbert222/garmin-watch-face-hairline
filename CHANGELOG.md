@@ -2,6 +2,17 @@
 
 Store versions and their git tags.
 
+## 1.9.0 (`2026.12.11`)
+
+**Forerunner support.**
+
+- Hairline now runs on thirteen Forerunner models, on the screen sizes it already supports. The Forerunners show the face without the FĒNIX wordmark, like the Enduro.
+- Forerunner 570 47mm and 970 (AMOLED, 454 px): set up on the watch in the built-in watch face editor, like the fēnix 8 / 9.
+- Forerunner 255, 255 Music and 955 (MIP, 260 px), 265 (AMOLED, 416 px) and 965 (AMOLED, 454 px): settings in the Connect IQ phone app with the same options as the fēnix 7, including the week styles.
+- Forerunner 245, 245 Music, 645 Music, 745, 945 and 945 LTE (MIP, 240 px): settings in the Connect IQ phone app with the same options as the fēnix 6.
+- On the Forerunners the logo options in *Logo, time and arcs* have no effect, since there is no wordmark.
+- No changes on the fēnix and Enduro.
+
 ## 1.8.1 (`2026.12.10`)
 
 **Same face as 1.8.0, new store and README images.**
