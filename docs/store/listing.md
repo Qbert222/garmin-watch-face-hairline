@@ -6,74 +6,120 @@ Copy-paste texts for the store submission form.
 | --- | --- |
 | App name | Hairline |
 | App type | Watch face |
-| Version | 1.4.0 |
+| Version | 1.8.0 |
 | Package | `bin/Hairline.iq` (built with `tools/build.sh`) |
 | Price | Free |
 | Category | Watch face |
-| Devices | fēnix 8 / 9 (MIP and AMOLED), Enduro 3 / 4 — see `manifest.xml` |
+| Devices | fēnix 6 / 7 / 8 / 9 (MIP and AMOLED), Enduro 3 / 4 — see `manifest.xml` |
 | Images | `cover-500x500.png`, `hero-1440x720.png`, `screen-1…6-*.png` (all in this folder) |
+
+Screenshots, in this order:
+
+1. `screen-1-classic-week.png`: Classic · Week, battery arc, orange
+2. `screen-2-classic.png`: Classic · Hairline, the default on the fēnix 6 / 7
+3. `screen-3-classic-coloured-arcs.png`: Classic · Hairline, battery arc, coloured arcs in blue
+4. `screen-4-classic-week-french.png`: Classic · Week in French, coloured arcs in violet
+5. `screen-5-railway-week.png`: Railway · Week, red
+6. `screen-6-amoled-always-on.png`: AMOLED always-on
 
 ## English
 
 **Short description**
 
-A quiet analog watch face with twelve looks, hairline arcs, three configurable data fields and six accent colours.
+A calm analog watch face with sixteen looks, the days of the week, hairline arcs, three data fields and six accent colours.
 
-**Description**
+**Description** (2440 of 4000 characters)
 
-Hairline is a calm, dark analog watch face for MIP and AMOLED watches.
+Hairline is a calm, dark analog watch face for MIP and AMOLED: fine hairline arcs, grey details and a single accent colour. For the fēnix 6, 7, 8 and 9 and the Enduro 3 and 4.
 
-• Twelve looks: four dials (railway, quartet, batons, classic) with three hand styles (dauphine, hairline, floating)
-• Three data fields of your choice: recovery time, steps, heart rate, Body Battery, stress, calories, floors climbed, intensity minutes, sunrise, sunset, notifications, or empty
-• Hairline arcs show progress toward your goals
-• Weekday written out in full, date and a small digital time
-• Optional readout under the battery: battery days, solar input, temperature, sunrise, sunset or notifications
-• Show or hide the fēnix wordmark and the digital time
+LOOKS
+• Sixteen looks: four dials (Railway, Quartet, Batons, Classic) with three hand styles (Dauphine, Hairline, Floating)
+• Week styles: every dial also comes with the days of the week on an arc around the 6, today in the accent colour
 • Six accent colours: orange, red, amber, green, blue and violet
-• Tap a field to open the matching Garmin view
+• Coloured arcs (optional): the progress bars of all arcs in your accent colour instead of white
 
-Customise everything on the watch with the built-in watch face editor: long-press the watch face, choose Watch Face, select Hairline and choose Customise. No phone app needed.
+DATA
+• Two data fields with icons, left and right: recovery time, steps, heart rate, Body Battery, battery (percent), stress, calories, floors climbed, intensity minutes, sunrise, sunset, notifications, or empty
+• Hairline arcs show your progress toward daily and weekly goals; the end mark lights up when you reach the goal
+• A third field under the 12: solar input, temperature, sunrise, sunset or notifications
+• Battery: a minimal four-cell symbol, or an arc over the 12 with the days left (choose the battery as the third field). It turns to the accent colour at 20 % and below
+• Date in your watch's language and in its order: Dec 13 2026, 13. Dez 2026, 13 déc. 2026
+• Small digital time; show or hide it and the fēnix wordmark
+• Tap a field to open the matching Garmin view (touchscreen watches)
 
-**What's new (1.4.0)**
+AMOLED
+• Always-on mode with hour marks, outlined hands, date and time, about 2–3 % lit pixels and a slow drift against burn-in
+• The seconds hand appears only while the watch is awake, on MIP and AMOLED
 
-• Twelve looks: railway, quartet, baton or classic dials with dauphine, hairline or floating hands, chosen as the style in the watch face editor
-• Finer, lighter numerals and thinner markers
-• Cleaner goal arcs that stop exactly at the goal mark
-• New data field under the battery: battery days, solar input, temperature, sunrise, sunset or notifications
-• Show or hide the wordmark and the digital time (editor: data colour)
-• The digital time now shows hours and minutes only, which saves battery
+CUSTOMISE
+fēnix 8 / 9 and Enduro 3 / 4: everything is set on the watch in the built-in watch face editor, no phone app needed. Long-press the watch face, choose Watch Face, select Hairline and choose Customise. You can save up to four configurations as separate faces.
+• Style: the sixteen looks
+• Data 1, 2 and 3: the three fields
+• Accent colour
+• Data colour: logo and time, logo only, time only, or neither; each also with coloured arcs
+
+fēnix 6 / 7: the same options are in the Connect IQ app on your phone under My Device → Hairline → Settings. Without changes the face shows the Classic dial with hairline hands.
+The fēnix 6 leaves out the week styles and the Body Battery, stress, sunrise, sunset, solar and temperature fields.
+
+Free, no ads, no data leaves the watch. Source code and changelog: github.com/lennartblom/garmin-watch-face-hairline
+
+**What's new (1.8.0)**
+
+• Battery arc: choose the battery as data field 3 and the battery symbol becomes an arc over the 12, with the days left
+• The battery in percent, with its own arc, is now also a choice for the left and right data fields
+• Coloured arcs: four new data colour entries draw the progress bars of all arcs in your accent colour
+• Your current setup stays as it is
 
 ## Deutsch
 
 **Kurzbeschreibung**
 
-Ein ruhiges Analog-Zifferblatt mit zwölf Looks, feinen Bögen, drei frei wählbaren Datenfeldern und sechs Akzentfarben.
+Ein ruhiges Analog-Zifferblatt mit sechzehn Looks, den Wochentagen, feinen Bögen, drei Datenfeldern und sechs Akzentfarben.
 
-**Beschreibung**
+**Beschreibung** (2619 von 4000 Zeichen)
 
-Hairline ist ein ruhiges, dunkles Analog-Zifferblatt für MIP- und AMOLED-Uhren.
+Hairline ist ein ruhiges, dunkles Analog-Zifferblatt für MIP und AMOLED: feine Bögen, graue Details und eine einzige Akzentfarbe. Für die fēnix 6, 7, 8 und 9 und die Enduro 3 und 4.
 
-• Zwölf Looks: vier Zifferblätter (Railway, Quartett, Stäbe, Klassisch) mit drei Zeigerformen (Dauphine, Hairline, Schwebend)
-• Drei Datenfelder nach Wahl: Erholungszeit, Schritte, Herzfrequenz, Body Battery, Stress, Kalorien, Stockwerke, Intensitätsminuten, Sonnenaufgang, Sonnenuntergang, Benachrichtigungen oder leer
-• Feine Bögen zeigen den Fortschritt zu deinen Zielen
-• Wochentag ausgeschrieben, Datum und eine kleine Digitalzeit
-• Optionale Anzeige unter dem Akku: Akku-Tage, Solar, Temperatur, Sonnenaufgang, Sonnenuntergang oder Benachrichtigungen
-• fēnix-Schriftzug und Digitalzeit lassen sich ein- und ausblenden
+LOOKS
+• Sechzehn Looks: vier Zifferblätter (Railway, Quartett, Stäbe, Klassisch) mit drei Zeigerformen (Dauphine, Hairline, Schwebend)
+• Wochen-Stile: jedes Zifferblatt gibt es auch mit den Wochentagen im Bogen um die 6, heute in der Akzentfarbe
 • Sechs Akzentfarben: Orange, Rot, Bernstein, Grün, Blau und Violett
-• Ein Feld antippen öffnet die passende Garmin-Ansicht
+• Farbige Bögen (optional): die Fortschrittsbalken aller Bögen in deiner Akzentfarbe statt in Weiß
 
-Alles lässt sich direkt auf der Uhr anpassen: Zifferblatt gedrückt halten, Watchface wählen, Hairline auswählen und Anpassen. Keine Handy-App nötig.
+DATEN
+• Zwei Datenfelder mit Symbol, links und rechts: Erholungszeit, Schritte, Herzfrequenz, Body Battery, Akku (Prozent), Stress, Kalorien, Stockwerke, Intensitätsminuten, Sonnenaufgang, Sonnenuntergang, Benachrichtigungen oder leer
+• Feine Bögen zeigen den Fortschritt zu Tages- und Wochenzielen; die Endmarke leuchtet auf, wenn das Ziel erreicht ist
+• Ein drittes Feld unter der 12: Solar, Temperatur, Sonnenaufgang, Sonnenuntergang oder Benachrichtigungen
+• Akku: ein schlichtes Symbol mit vier Zellen oder ein Bogen über der 12 mit den Resttagen (Akku als drittes Feld wählen). Ab 20 % und darunter in der Akzentfarbe
+• Datum in der Sprache der Uhr und in ihrer Reihenfolge: 13. Dez 2026, Dec 13 2026, 13 déc. 2026
+• Kleine Digitalzeit; sie und der fēnix-Schriftzug lassen sich ausblenden
+• Ein Feld antippen öffnet die passende Garmin-Ansicht (Uhren mit Touchscreen)
 
-**Neu in 1.4.0**
+AMOLED
+• Always-on-Modus mit Stundenmarken, Umriss-Zeigern, Datum und Uhrzeit, etwa 2–3 % leuchtenden Pixeln und langsamer Verschiebung gegen Einbrennen
+• Der Sekundenzeiger erscheint nur, solange die Uhr wach ist, auf MIP und AMOLED
 
-• Zwölf Looks: Railway-, Quartett-, Stäbe- oder klassisches Zifferblatt mit Dauphine-, Hairline- oder schwebenden Zeigern, wählbar als Stil im Watchface-Editor
-• Feinere, leichtere Ziffern und schlankere Indizes
-• Sauberere Zielbögen, die genau an der Zielmarke enden
-• Neues Datenfeld unter dem Akku: Akku-Tage, Solar, Temperatur, Sonnenaufgang, Sonnenuntergang oder Benachrichtigungen
-• Schriftzug und Digitalzeit ein- und ausblendbar (Editor: Datenfarbe)
-• Die Digitalzeit zeigt jetzt nur Stunden und Minuten, das spart Akku
+ANPASSEN
+fēnix 8 / 9 und Enduro 3 / 4: alles direkt auf der Uhr im eingebauten Watchface-Editor, ohne Handy-App. Zifferblatt gedrückt halten, Watchface wählen, Hairline auswählen und Anpassen. Bis zu vier Konfigurationen lassen sich als eigene Zifferblätter speichern.
+• Stil: die sechzehn Looks
+• Daten 1, 2 und 3: die drei Felder
+• Akzentfarbe
+• Datenfarbe: Logo und Uhrzeit, nur Logo, nur Uhrzeit oder keins davon; jeweils auch mit farbigen Bögen
+
+fēnix 6 / 7: dieselben Optionen gibt es in der Connect IQ App auf dem Handy unter Mein Gerät → Hairline → Einstellungen. Ohne Änderungen zeigen sie das klassische Zifferblatt mit Hairline-Zeigern.
+Die fēnix 6 hat keine Wochen-Stile und keine Felder für Body Battery, Stress, Sonnenaufgang, Sonnenuntergang, Solar und Temperatur.
+
+Kostenlos, ohne Werbung, keine Daten verlassen die Uhr. Quellcode und Changelog: github.com/lennartblom/garmin-watch-face-hairline
+
+**Neu in 1.8.0**
+
+• Akkubogen: Akku als Datenfeld 3 wählen, dann wird aus dem Akku-Symbol ein Bogen über der 12, mit den Resttagen
+• Akku in Prozent mit eigenem Bogen jetzt auch für das linke und rechte Datenfeld
+• Farbige Bögen: vier neue Einträge bei der Datenfarbe zeichnen die Fortschrittsbalken aller Bögen in deiner Akzentfarbe
+• Deine bisherigen Einstellungen bleiben, wie sie sind
 
 ## Notes for the review
 
 - Fonts: Garmin system vector fonts on device; bundled fallbacks Barlow Condensed, Jost and Rajdhani are under the SIL Open Font License (licence files in `resources/fonts/`).
 - Permission `ComplicationSubscriber` is used to read the selected data fields and to open the matching native view on tap.
+- The fēnix 6 / 7 have no on-device editor; their settings are in the Connect IQ app.
