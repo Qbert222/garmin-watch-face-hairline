@@ -2,6 +2,12 @@
 
 Store versions and their git tags.
 
+## 1.8.1 (`2026.12.10`)
+
+**Same face as 1.8.0, new store and README images.**
+
+- No changes on the watch. This version brings the store package in line with the code, the store listing and the images in git.
+
 ## 1.8.0 (`2026.12.9`)
 
 **Battery arc, battery in percent, coloured arcs.**

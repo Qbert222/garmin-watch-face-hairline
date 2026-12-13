@@ -6,12 +6,12 @@ Copy-paste texts for the store submission form.
 | --- | --- |
 | App name | Hairline |
 | App type | Watch face |
-| Version | 1.8.0 |
+| Version | 1.8.1 |
 | Package | `bin/Hairline.iq` (built with `tools/build.sh`) |
 | Price | Free |
 | Category | Watch face |
 | Devices | fēnix 6 / 7 / 8 / 9 (MIP and AMOLED), Enduro 3 / 4 — see `manifest.xml` |
-| Images | `cover-500x500.png`, `hero-1440x720.png`, `screen-1…6-*.png` (all in this folder) |
+| Images | `cover-500x500.png`, `hero-1440x720.png`, `screen-1…5-*.png` (all in this folder) |
 
 Screenshots, in this order:
 
@@ -20,7 +20,6 @@ Screenshots, in this order:
 3. `screen-3-classic-coloured-arcs.png`: Classic · Hairline, battery arc, coloured arcs in blue
 4. `screen-4-classic-week-french.png`: Classic · Week in French, coloured arcs in violet
 5. `screen-5-railway-week.png`: Railway · Week, red
-6. `screen-6-amoled-always-on.png`: AMOLED always-on
 
 ## English
 
@@ -63,7 +62,7 @@ The fēnix 6 leaves out the week styles and the Body Battery, stress, sunrise, s
 
 Free, no ads, no data leaves the watch. Source code and changelog: github.com/lennartblom/garmin-watch-face-hairline
 
-**What's new (1.8.0)**
+**What's new (1.8.1, same as 1.8.0)**
 
 • Battery arc: choose the battery as data field 3 and the battery symbol becomes an arc over the 12, with the days left
 • The battery in percent, with its own arc, is now also a choice for the left and right data fields
@@ -111,7 +110,7 @@ Die fēnix 6 hat keine Wochen-Stile und keine Felder für Body Battery, Stress, 
 
 Kostenlos, ohne Werbung, keine Daten verlassen die Uhr. Quellcode und Changelog: github.com/lennartblom/garmin-watch-face-hairline
 
-**Neu in 1.8.0**
+**Neu in 1.8.1 (wie 1.8.0)**
 
 • Akkubogen: Akku als Datenfeld 3 wählen, dann wird aus dem Akku-Symbol ein Bogen über der 12, mit den Resttagen
 • Akku in Prozent mit eigenem Bogen jetzt auch für das linke und rechte Datenfeld
