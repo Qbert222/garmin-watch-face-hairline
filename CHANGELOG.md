@@ -2,6 +2,15 @@
 
 Store versions and their git tags.
 
+## 1.8.0 (`2026.12.9`)
+
+**Battery arc, battery in percent, coloured arcs.**
+
+- Battery arc: set data field 3 to the battery and the battery symbol under the 12 becomes an arc over it, drawn like the two field gauges. The band is white and turns to the accent colour at 20 % and below; the days left sit where the symbol was. Every other choice for data field 3 keeps the battery symbol.
+- The battery is now also a choice for the left and right data fields: a small battery icon, the percentage and its own arc. The watch face editor has only one battery type, so the position decides: days at the top, percent on the left or right.
+- Coloured arcs: the data colour list keeps its four entries (logo and time, logo only, time only, neither) and adds the same four with the progress bands of all arcs in the accent colour. They show as orange dots in the editor. On the fēnix 6 / 7 the list is called *Logo, time and arcs* in the Connect IQ app.
+- Existing setups keep their look: white bands, and the battery symbol unless data field 3 was set to the battery.
+
 ## 1.7.0 (`2026.12.8`)
 
 **Week styles, and the date in your language.**

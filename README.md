@@ -24,8 +24,8 @@
 | Element | Details |
 | --- | --- |
 | **Dial and hands** | Sixteen looks, see below. The seconds hand, in the accent colour, appears only while the watch is awake. |
-| **Data fields** (left and right) | Recovery time (`18h`) and steps (`7428`, `12.6k`) by default; other values can be chosen in the editor. Each field has an icon, and fields with a range get a hairline arc whose end mark lights up in the accent colour once the goal is reached. |
-| **Battery** | A minimal four-cell pill with no percentage. The cells take the accent colour at 20 % or less. A small readout underneath is optional: battery days, solar input, temperature, sunrise, sunset or notifications. |
+| **Data fields** (left and right) | Recovery time (`18h`) and steps (`7428`, `12.6k`) by default; other values can be chosen in the editor. Each field has an icon, and fields with a range get a hairline arc whose end mark lights up in the accent colour once the goal is reached. The battery shows its percentage here. |
+| **Battery** | A minimal four-cell pill with no percentage. The cells take the accent colour at 20 % or less. A small readout underneath is optional: solar input, temperature, sunrise, sunset or notifications. With the battery as data field 3, the pill becomes an **arc over the 12** like the field gauges, with the days left underneath. |
 | **Date** | The weekday written out, then the date in the order of the watch's language: `Dec 13 2026`, `13. Dez 2026`, `13 déc. 2026`. English and German weekdays are spelled out in full, other languages use the watch's own name. Where the face's fonts cannot draw the language (Russian on the fēnix 6; Chinese, Japanese, Korean, Hebrew, Arabic, Thai), weekday and month are in English. |
 | **Week** (week styles) | The initials of the week on an arc around the 6, Monday under the 7, Sunday under the 5, today in the accent colour. The date then shows only `DEC 13`. |
 | **Digital time** | A small `HH:MM` line under the date. It can be hidden, as can the fēnix wordmark. |
@@ -71,20 +71,20 @@ The face supports the **native on-device watch face editor** of the fēnix 8 / 9
 | Option | Choices |
 | --- | --- |
 | **Style** | The sixteen looks: Railway, Quartet, Batons or Classic, each with Dauphine, Hairline or Floating hands, or as a week style with hairline hands |
-| **Data fields 1 and 2** (left and right) | Recovery time · Steps · Heart rate · Body Battery · Stress · Calories · Floors climbed · Intensity minutes · Sunrise · Sunset · Notifications · *empty* (the unnamed last entry) |
-| **Data field 3** (under the battery) | *empty* (default) · Battery (shows battery days) · Solar input · Temperature · Sunrise · Sunset · Notifications |
+| **Data fields 1 and 2** (left and right) | Recovery time · Steps · Heart rate · Body Battery · Battery (percent with its arc) · Stress · Calories · Floors climbed · Intensity minutes · Sunrise · Sunset · Notifications · *empty* (the unnamed last entry) |
+| **Data field 3** (under the battery) | *empty* (default) · Battery (battery arc over the 12 with the days left) · Solar input · Temperature · Sunrise · Sunset · Notifications |
 | **Accent colour** | Orange (default) · Red · Amber · Green · Blue · Violet |
-| **Data colour** | Logo + time (default) · Logo only · Time only · No logo, no time |
+| **Data colour** | Logo + time (default) · Logo only · Time only · No logo, no time, and the same four with *coloured arcs* |
 
-The editor has no option type for showing or hiding elements, so the *data colour* list works as that switch: each entry is a slightly different grey that the face reads as a code.
+The editor has no option type for showing or hiding elements, so the *data colour* list works as that switch: each entry is a slightly different grey that the face reads as a code. The four orange entries do the same and also draw the progress bands of all arcs in the accent colour instead of white.
 
-The accent colour tints the seconds hand, the hub, the quarter ticks, the goal marks and the low-battery cells. Fields with a natural range draw a hairline arc: steps and floors (daily goal), intensity minutes (weekly goal), Body Battery and stress (0–100), and recovery (96 h). Defaults are Railway · Hairline, recovery on the left, steps on the right, nothing under the battery, logo and time shown, and orange.
+The accent colour tints the seconds hand, the hub, the quarter ticks, the goal marks, the low battery and, with coloured arcs, the progress bands. Fields with a natural range draw a hairline arc: steps and floors (daily goal), intensity minutes (weekly goal), Body Battery and stress (0–100), and recovery (96 h). Defaults are Railway · Hairline, recovery on the left, steps on the right, nothing under the battery, logo and time shown, and orange.
 
 ### fēnix 6 and 7: settings in the Connect IQ app
 
 The fēnix 6 and 7 have no on-device editor. There the same options are in the **Connect IQ phone app** (*My Device → Hairline → Settings*). Without changes they show the original **Classic** dial with hairline hands.
 
-The fēnix 7 offers the full list above. The fēnix 6 (Connect IQ 3.4) has no complications, so it leaves out Body Battery, stress, sunrise and sunset, solar input and temperature. It cannot turn text either, so it does not offer the week styles.
+The fēnix 7 offers the full list above; the data colour is called *Logo, time and arcs* there. The fēnix 6 (Connect IQ 3.4) has no complications, so it leaves out Body Battery, stress, sunrise and sunset, solar input and temperature. It cannot turn text either, so it does not offer the week styles.
 
 ## Touch shortcuts
 
