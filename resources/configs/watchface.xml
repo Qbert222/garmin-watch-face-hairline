@@ -1,21 +1,26 @@
 <resources>
     <!-- Native on-device watch face editor (fenix 8 and newer, API 5.1+). -->
     <watchface-config>
-        <!-- Styles are the looks: dial (railway / quartet / batons) x hands
-             (dauphine / hairline / floating). -->
+        <!-- Styles are the looks: dial (railway / quartet / batons / classic)
+             x hands (dauphine / hairline / floating), and per dial a fourth
+             with hairline hands and the week around the 6 (13 to 16). -->
         <styles>
             <style id="1" label="@Strings.Style1"/>
             <style id="2" label="@Strings.Style2" default="true"/>
             <style id="3" label="@Strings.Style3"/>
+            <style id="13" label="@Strings.Style13"/>
             <style id="4" label="@Strings.Style4"/>
             <style id="5" label="@Strings.Style5"/>
             <style id="6" label="@Strings.Style6"/>
+            <style id="14" label="@Strings.Style14"/>
             <style id="7" label="@Strings.Style7"/>
             <style id="8" label="@Strings.Style8"/>
             <style id="9" label="@Strings.Style9"/>
+            <style id="15" label="@Strings.Style15"/>
             <style id="10" label="@Strings.Style10"/>
             <style id="11" label="@Strings.Style11"/>
             <style id="12" label="@Strings.Style12"/>
+            <style id="16" label="@Strings.Style16"/>
         </styles>
 
         <!-- 1 = left field (near the 9), 2 = right field (near the 3),

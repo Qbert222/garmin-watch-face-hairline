@@ -46,6 +46,14 @@ class FaceView extends WatchUi.WatchFace {
     const HANDS_FLOATING = 4;
     const HANDS_DAUPHINE = 5;
     const DEFAULT_STYLE = 2;
+    // Styles 13 to 16: each dial with the hairline hands and the week on an
+    // arc around the 6 (not on the fenix 6, which cannot turn text).
+    const WEEK_STYLES = 13;
+    // Week arc: degrees between two letters (10, so Monday sits under the
+    // 7, Thursday under the 6 and Sunday under the 5) and the letter size
+    // in design pixels.
+    const WEEK_STEP = 10;
+    const WEEK_SIZE = 11;
 
     // Complication types as plain numbers (same values as
     // Complications.COMPLICATION_TYPE_*): the fenix 6 has no Complications
@@ -87,6 +95,14 @@ class FaceView extends WatchUi.WatchFace {
     private var _accent as Number = DEFAULT_ACCENT;
     private var _dial as Number = DIAL_RAILWAY;
     private var _hands as Number = HANDS_HAIRLINE;
+    // Week style chosen, and whether this frame draws it (the watch can).
+    private var _weekStyle as Boolean = false;
+    private var _weekOn as Boolean = false;
+    // Week cache: day of month it was built for, initials, today's index.
+    private var _weekDay as Number = -1;
+    private var _weekLetters as Array<String> = [];
+    private var _weekToday as Number = 0;
+    private var _week as VectorFont?;
     private var _showLogo as Boolean = true;
     private var _showTime as Boolean = true;
     // Complication type per slot, or null for an empty slot.
@@ -98,6 +114,8 @@ class FaceView extends WatchUi.WatchFace {
     private var _editingSlot as Number? = null;
     private var _data as FontType?;
     private var _date as FontType?;
+    // Whether _date is Garmin's vector Roboto (else the bundled Jost bitmap).
+    private var _dateVector as Boolean = false;
     private var _stat as FontType?;
     private var _dialLight as FontType?;
     private var _dialSmall as FontType?;
@@ -147,8 +165,14 @@ class FaceView extends WatchUi.WatchFace {
     }
 
     private function applyStyle(style as Number?) as Void {
-        if (style == null || style < 1 || style > 12) {
+        if (style == null || style < 1 || style > WEEK_STYLES + 3) {
             style = DEFAULT_STYLE;
+        }
+        _weekStyle = style >= WEEK_STYLES;
+        if (_weekStyle) {
+            _dial = [DIAL_RAILWAY, DIAL_QUARTET, DIAL_BATONS, DIAL_CLASSIC][style - WEEK_STYLES];
+            _hands = HANDS_HAIRLINE;
+            return;
         }
         _dial = [DIAL_RAILWAY, DIAL_QUARTET, DIAL_BATONS, DIAL_CLASSIC][(style - 1) / 3];
         _hands = [HANDS_DAUPHINE, HANDS_HAIRLINE, HANDS_FLOATING][(style - 1) % 3];
@@ -233,9 +257,10 @@ class FaceView extends WatchUi.WatchFace {
             var classic = Graphics.getVectorFont({
                 :face => ["BionicSemiBold", "RobotoCondensedRegular"], :size => (24 * k).toNumber() });
             if (classic != null) { _dialClassic = classic; }
-            if (txt != null) { _date = txt; }
+            if (txt != null) { _date = txt; _dateVector = true; }
             if (sm != null) { _data = sm; }
             _time = Graphics.getVectorFont({ :face => ["RobotoCondensedRegular"], :size => (12 * k).toNumber() });
+            _week = Graphics.getVectorFont({ :face => ["RobotoCondensedRegular"], :size => (WEEK_SIZE * k).toNumber() });
         }
     }
 
@@ -257,6 +282,7 @@ class FaceView extends WatchUi.WatchFace {
             return;
         }
 
+        _weekOn = _weekStyle && _week != null && (dc has :drawAngledText);
         drawDial(dc, cx, cy, r);
 
         // Two data fields hugging the 9 and the 3: icon, value and a short
@@ -284,6 +310,9 @@ class FaceView extends WatchUi.WatchFace {
             drawBrand(dc, cx, by + px(top ? 24 : 21));
         }
         drawDate(dc, cx, cy + (r * 0.33).toNumber());
+        if (_weekOn) {
+            drawWeek(dc, cx, cy, r);
+        }
         drawHands(dc, cx, cy, r);
     }
 
@@ -324,10 +353,11 @@ class FaceView extends WatchUi.WatchFace {
 
         // date and time, dimmed
         var y = cy + (r * 0.33).toNumber();
-        var info = Gregorian.info(Time.now(), Time.FORMAT_MEDIUM);
+        var now = Time.now();
+        var info = Gregorian.info(now, Time.FORMAT_MEDIUM);
         dc.setColor(DIM, Graphics.COLOR_TRANSPARENT);
         dc.drawText(cx, y + px(8), _date,
-            info.year.format("%d") + " " + info.month.toString() + " " + info.day.format("%d"),
+            dayMonth(monthName(now), info.day as Number) + " " + info.year.format("%d"),
             Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
         if (_showTime) {
             drawSpaced(dc, cx, y + px(23), _time != null ? _time : _data, hhmm(t.hour, t.min), px(1));
@@ -454,7 +484,10 @@ class FaceView extends WatchUi.WatchFace {
                 radial(dc, cx, cy, h, 12, outer - r * 0.05, outer, px(2), _accent);
                 numeral(dc, cx, cy, h == 0 ? 12 : h, r * 0.76, _dialLight, FG);
             } else {
-                radial(dc, cx, cy, h, 12, outer - r * 0.09, outer, px(2), FG);
+                // With the week the batons at 5 and 7 stop short like the
+                // 6, leaving its first and last letter room (see drawWeek).
+                var len = (_weekOn && (h == 5 || h == 7)) ? r * 0.05 : r * 0.09;
+                radial(dc, cx, cy, h, 12, outer - len, outer, px(2), FG);
             }
         }
     }
@@ -473,9 +506,17 @@ class FaceView extends WatchUi.WatchFace {
                 radial(dc, cx, cy, i, 60, inner, outer, px(1), hair);
             }
         }
-        // Hour ticks sit inside the track instead of crossing it.
+        // Hour ticks sit inside the track instead of crossing it. With the
+        // week, those at 5, 6 and 7 step into the track, into the gap the
+        // minute lines leave at every hour, and leave the ring inside to
+        // its letters (see drawWeek).
         for (var h = 0; h < 12; h++) {
-            radial(dc, cx, cy, h, 12, inner - r * 0.07, inner - px(2), px(2), h % 3 == 0 ? _accent : FG);
+            var color = h % 3 == 0 ? _accent : FG;
+            if (_weekOn && h >= 5 && h <= 7) {
+                radial(dc, cx, cy, h, 12, inner + px(1), outer - px(1), px(2), color);
+            } else {
+                radial(dc, cx, cy, h, 12, inner - r * 0.07, inner - px(2), px(2), color);
+            }
             numeral(dc, cx, cy, h == 0 ? 12 : h, r * 0.74, _dialSmall, DIM);
         }
     }
@@ -857,22 +898,80 @@ class FaceView extends WatchUi.WatchFace {
         }
     }
 
-    // Weekday written out, then "2026 Dec 6", then a small digital time.
-    // Seconds only while awake: in low power the face redraws once a minute.
+    // Weekday written out, then the date ("Dec 6 2026", "6. Dez 2026",
+    // "6 déc. 2026", see dayMonth), then a small digital time. Seconds only
+    // while awake: in low power the face redraws once a minute. With the
+    // week around the 6 the weekday is there: only "DEC 6".
     private function drawDate(dc as Dc, x as Number, y as Number) as Void {
         var now = Time.now();
         var info = Gregorian.info(now, Time.FORMAT_MEDIUM);
-        var day = weekdayName(Gregorian.info(now, Time.FORMAT_SHORT).day_of_week as Number);
+        if (_weekOn) {
+            dc.setColor(DIM, Graphics.COLOR_TRANSPARENT);
+            // Some languages abbreviate with a full stop ("déc."): drop it.
+            var month = monthName(now).toUpper();
+            if (month.length() > 1 && month.substring(month.length() - 1, month.length()).equals(".")) {
+                month = month.substring(0, month.length() - 1);
+            }
+            dc.drawText(x, y, _date, dayMonth(month, info.day as Number),
+                Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
+            if (_showTime) {
+                drawClock(dc, x, y + px(15));
+            }
+            return;
+        }
+        var day = weekdayName(now);
         dc.setColor(DIM, Graphics.COLOR_TRANSPARENT);
         dc.drawText(x, y - px(9), _date, day,
             Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
         dc.drawText(x, y + px(8), _date,
-            info.year.format("%d") + " " + info.month.toString() + " " + info.day.format("%d"),
+            dayMonth(monthName(now), info.day as Number) + " " + info.year.format("%d"),
             Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
 
         if (_showTime) {
             drawClock(dc, x, y + px(23));
         }
+    }
+
+    // Short month name in the watch's language, or in English where the
+    // face's font cannot draw it (see drawable).
+    private function monthName(now as Time.Moment) as String {
+        var own = Gregorian.info(now, Time.FORMAT_MEDIUM).month as String;
+        if (drawable(own, _dateVector)) {
+            return own;
+        }
+        var m = Gregorian.info(now, Time.FORMAT_SHORT).month as Number;
+        return ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][m - 1];
+    }
+
+    // Whether the face's text fonts can draw s: the bundled Jost bitmaps
+    // (fenix 6) hold Latin-1 only, Garmin's vector Roboto also extended
+    // Latin, Greek and Cyrillic. Chinese, Japanese, Korean, Hebrew, Arabic
+    // or Thai would come out as boxes, so those fall back to English.
+    private function drawable(s as String, vector as Boolean) as Boolean {
+        var max = vector ? 0x052F : 0xFF;
+        var cs = s.toCharArray();
+        for (var i = 0; i < cs.size(); i++) {
+            if (cs[i].toNumber() > max) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    // Day and month in the order the watch's language reads them: month
+    // first in English, "6. Dez" in German, "6 déc." everywhere else.
+    // Garmin does not tell apps the watch's date order, so the language
+    // stands in for it.
+    private function dayMonth(month as String, day as Number) as String {
+        var lang = System.getDeviceSettings().systemLanguage;
+        var d = day.format("%d");
+        if (lang == System.LANGUAGE_ENG) {
+            return month + " " + d;
+        }
+        if (lang == System.LANGUAGE_DEU) {
+            return d + ". " + month;
+        }
+        return d + " " + month;
     }
 
     // Small digital time, hours and minutes.
@@ -882,13 +981,105 @@ class FaceView extends WatchUi.WatchFace {
     }
 
     // Full weekday name. Garmin's long format still abbreviates on some
-    // devices, so spell it out for German and English (1 = Sunday).
-    private function weekdayName(dow as Number) as String {
+    // devices, so spell it out for German and English; every other language
+    // takes the watch's own name, capitalised like ours.
+    private function weekdayName(now as Time.Moment) as String {
+        var lang = System.getDeviceSettings().systemLanguage;
+        if (lang != System.LANGUAGE_ENG && lang != System.LANGUAGE_DEU) {
+            var own = Gregorian.info(now, Time.FORMAT_LONG).day_of_week as String;
+            if (drawable(own, _dateVector)) {
+                return own.substring(0, 1).toUpper() + own.substring(1, own.length());
+            }
+        }
         var names = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
-        if (System.getDeviceSettings().systemLanguage == System.LANGUAGE_DEU) {
+        if (lang == System.LANGUAGE_DEU) {
             names = ["Sonntag", "Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag"];
         }
+        var dow = Gregorian.info(now, Time.FORMAT_SHORT).day_of_week as Number;
         return names[(dow - 1) % 7];
+    }
+
+    // Week styles: the week as initials ("M T W T F S S", localised by the
+    // watch) on an arc around the 6; today in the accent colour, the other
+    // days grey. Only drawn where the watch turns text (see _weekOn).
+    private function drawWeek(dc as Dc, cx as Number, cy as Number, r as Number) as Void {
+        var now = Time.now();
+        var today = Gregorian.info(now, Time.FORMAT_SHORT);
+        if (today.day != _weekDay) {
+            _weekDay = today.day as Number;
+            // Always Monday to Sunday, so the week fills 7 to 5 the same way.
+            _weekToday = ((today.day_of_week as Number) - Gregorian.DAY_MONDAY + 7) % 7;
+            _weekLetters = [];
+            var own = "";
+            for (var i = 0; i < 7; i++) {
+                var m = now.add(new Time.Duration((i - _weekToday) * 86400));
+                var name = Gregorian.info(m, Time.FORMAT_MEDIUM).day_of_week as String;
+                _weekLetters.add(name.substring(0, 1).toUpper());
+                own += _weekLetters[i];
+            }
+            // Scripts the font cannot draw (see drawable) get English
+            // initials; a Chinese week would also start each day with 周.
+            if (!drawable(own, true)) {
+                _weekLetters = ["M", "T", "W", "T", "F", "S", "S"];
+            }
+        }
+        // Seven letters between the numerals and the ticks, from under the 7
+        // to under the 5 (Monday to Sunday, read left to right), each turned
+        // with the ring like the ticks (top towards the centre).
+        var font = _week as VectorFont;
+        var d = weekRadius(r, capHalf(font));
+        for (var i = 0; i < 7; i++) {
+            var clock = weekClock(i);
+            var a = Math.toRadians(clock);
+            var x = cx + Math.sin(a) * d;
+            var y = cy - Math.cos(a) * d;
+            dc.setColor(i == _weekToday ? _accent : DIM, Graphics.COLOR_TRANSPARENT);
+            // Lines fill whole pixels around their point (its centre is +0.5),
+            // vector text centres on the point itself: shift by half a pixel
+            // so the letters sit on the ticks' axis.
+            dc.drawAngledText(x + 0.5, y + 0.5, font, _weekLetters[i],
+                Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER, 180 - clock);
+        }
+    }
+
+    // Clock angle (degrees, 0 = 12, clockwise) of letter i of the week; the
+    // first letter sits left of the 6.
+    private function weekClock(i as Number) as Number {
+        return 180 + (3 - i) * WEEK_STEP;
+    }
+
+    // The week runs in the narrow ring between the numerals and the ticks,
+    // centred in the gap at the 6: from the foot of the numeral 6 to where
+    // the ink of the dial's mark at the 6 begins (a line reaches half its
+    // pen width past its end). Batons has no numerals: there the letters
+    // keep the same distance from the baton as elsewhere from the tick.
+    private function weekRadius(r as Number, letterHalf as Float) as Float {
+        var numR = 0.0;
+        var numFont = null;
+        var tick = 0.0;
+        if (_dial == DIAL_QUARTET) {
+            numR = r * 0.76;
+            numFont = _dialLight;
+            tick = r - px(3) - r * 0.05 - px(1);
+        } else if (_dial == DIAL_RAILWAY) {
+            numR = r * 0.74;
+            numFont = _dialSmall;
+            tick = r - px(4) - r * 0.05 - px(1);
+        } else if (_dial == DIAL_BATONS) {
+            return r - px(3) - r * 0.13 - px(1) - px(3) - letterHalf;
+        } else {
+            numR = r * 0.73;
+            numFont = _dialClassic;
+            tick = r - px(2) - r * 0.09 - px(3) / 2.0;
+        }
+        return (numR + capHalf(numFont) + tick) / 2.0;
+    }
+
+    // Half the cap height of a font, which is also how far a digit reaches
+    // below a VCENTER point: text is centred on its line (ascent + descent)
+    // and caps rise from the baseline about ascent - descent.
+    private function capHalf(font as FontType?) as Float {
+        return (Graphics.getFontAscent(font) - Graphics.getFontDescent(font)) / 2.0;
     }
 
     // ---- hands --------------------------------------------------------------

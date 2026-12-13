@@ -5,15 +5,19 @@
             <listEntry value="1">@Strings.Style1</listEntry>
             <listEntry value="2">@Strings.Style2</listEntry>
             <listEntry value="3">@Strings.Style3</listEntry>
+            <listEntry value="13">@Strings.Style13</listEntry>
             <listEntry value="4">@Strings.Style4</listEntry>
             <listEntry value="5">@Strings.Style5</listEntry>
             <listEntry value="6">@Strings.Style6</listEntry>
+            <listEntry value="14">@Strings.Style14</listEntry>
             <listEntry value="7">@Strings.Style7</listEntry>
             <listEntry value="8">@Strings.Style8</listEntry>
             <listEntry value="9">@Strings.Style9</listEntry>
+            <listEntry value="15">@Strings.Style15</listEntry>
             <listEntry value="10">@Strings.Style10</listEntry>
             <listEntry value="11">@Strings.Style11</listEntry>
             <listEntry value="12">@Strings.Style12</listEntry>
+            <listEntry value="16">@Strings.Style16</listEntry>
         </settingConfig>
     </setting>
     <setting propertyKey="@Properties.LeftField" title="@Strings.SetLeft">
