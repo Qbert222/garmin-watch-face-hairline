@@ -49,7 +49,7 @@ Each dial also comes as a **week style** with hairline hands (Railway · Week, Q
 | **Hairline** | Slim round-capped hands, seconds hand with a small ring |
 | **Floating** | Batons that start away from the hub, seconds hand with a dot |
 
-<p align="center"><img src="docs/looks.png" width="90%" alt="The twelve looks: four dials by three hand styles"></p>
+<p align="center"><img src="docs/looks.png" width="90%" alt="The sixteen looks: four dials by three hand styles and the week"></p>
 
 ## Accent colours
 
@@ -57,10 +57,10 @@ Each dial also comes as a **week style** with hairline hands (Railway · Week, Q
   <tr>
     <td align="center"><img src="docs/gallery/orange.png" width="130" alt="Orange"><br><sub>Orange · Railway · Hairline</sub></td>
     <td align="center"><img src="docs/gallery/red.png" width="130" alt="Red"><br><sub>Red · Quartet · Dauphine</sub></td>
-    <td align="center"><img src="docs/gallery/amber.png" width="130" alt="Amber"><br><sub>Amber · Classic · Hairline</sub></td>
+    <td align="center"><img src="docs/gallery/amber.png" width="130" alt="Amber"><br><sub>Amber · Classic · Week</sub></td>
     <td align="center"><img src="docs/gallery/green.png" width="130" alt="Green"><br><sub>Green · Batons · Floating</sub></td>
-    <td align="center"><img src="docs/gallery/blue.png" width="130" alt="Blue"><br><sub>Blue · Railway · Dauphine</sub></td>
-    <td align="center"><img src="docs/gallery/violet.png" width="130" alt="Violet"><br><sub>Violet · Quartet · Floating</sub></td>
+    <td align="center"><img src="docs/gallery/blue.png" width="130" alt="Blue"><br><sub>Blue · Railway · Dauphine, coloured arcs</sub></td>
+    <td align="center"><img src="docs/gallery/violet.png" width="130" alt="Violet"><br><sub>Violet · Quartet · Floating, coloured arcs</sub></td>
   </tr>
 </table>
 
