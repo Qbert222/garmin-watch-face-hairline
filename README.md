@@ -77,7 +77,11 @@ The editor has no option type for showing or hiding elements, so the *data colou
 
 The accent colour tints the seconds hand, the hub, the quarter ticks, the goal marks and the low-battery cells. Fields with a natural range draw a hairline arc: steps and floors (daily goal), intensity minutes (weekly goal), Body Battery and stress (0–100), and recovery (96 h). Defaults are Railway · Hairline, recovery on the left, steps on the right, nothing under the battery, logo and time shown, and orange.
 
-On the fēnix 6 and 7, which have no editor, the face shows these defaults with the original **Classic** dial (Classic · Hairline).
+### fēnix 6 and 7: settings in the Connect IQ app
+
+The fēnix 6 and 7 have no on-device editor. There the same options are in the **Connect IQ phone app** (*My Device → Hairline → Settings*). Without changes they show the original **Classic** dial with hairline hands.
+
+The fēnix 7 offers the full list above. The fēnix 6 (Connect IQ 3.4) has no complications, so it leaves out Body Battery, stress, sunrise and sunset, solar input and temperature.
 
 ## Touch shortcuts
 
@@ -127,6 +131,7 @@ Connect the watch over USB and copy `bin/Hairline.prg` to `GARMIN/Apps` (on macO
 source/FaceView.mc      all drawing: dial, gauges, icons, date, hands
 source/FaceDelegate.mc  tap areas that open native views + watch face editor hooks
 resources/configs/      options of the native watch face editor
+resources-appsettings*/ the same options as Connect IQ app settings (fenix 6 / 7, via monkey.jungle)
 source/FaceApp.mc       app entry point
 resources/fonts/        bundled bitmap fonts (dial numerals, fallbacks for devices without vector fonts)
 resources-round-*/      dial numerals per screen size (280, 416, 454, 466 px)

@@ -2,6 +2,16 @@
 
 Store versions and their git tags.
 
+## 1.6.0 (`2026.12.7`)
+
+**Settings for the fēnix 6 and fēnix 7.**
+
+- The fēnix 6 and 7 have no on-device watch face editor. Their options are now in the Connect IQ phone app under *My Device → Hairline → Settings*: style (all twelve looks), data fields 1, 2 and 3, accent colour, and logo and time.
+- The fēnix 7 gets the same data fields as the fēnix 8 / 9. The fēnix 6 has no complications, so it leaves out Body Battery, stress, sunrise, sunset, solar input and temperature.
+- Without changes the face stays as in 1.5.0: Classic dial with hairline hands, recovery time on the left and steps on the right.
+- Heart rate on the fēnix 6 falls back to the latest value of the wrist heart rate history, so it no longer shows `--` outside an activity.
+- The fēnix 8 / 9 and Enduro 3 / 4 keep using the on-device editor. Nothing changes there.
+
 ## 1.5.0 (`2026.12.6`)
 
 **fēnix 6 and fēnix 7.**

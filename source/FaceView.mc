@@ -108,31 +108,65 @@ class FaceView extends WatchUi.WatchFace {
         WatchFace.initialize();
     }
 
-    // Read the active configuration of the native editor, if this device has one.
+    // Read the active configuration of the native editor, if this device has
+    // one, else the settings from the Connect IQ phone app (fenix 6 / 7).
     function loadConfig() as Void {
         if (!(Application has :WatchFaceConfig)) {
-            // No editor (fenix 6 / 7): the original Classic dial.
-            _dial = DIAL_CLASSIC;
+            loadProperties();
             return;
         }
         applyConfig(Application.WatchFaceConfig.getSettings(null));
+    }
+
+    // Phone app settings carry the same codes as the editor (properties.xml).
+    // Default without settings: Classic · Hairline.
+    function loadProperties() as Void {
+        applyStyle(prop("Style", 11));
+        applyShow(prop("Show", SHOW_BOTH));
+        _accent = prop("Accent", DEFAULT_ACCENT);
+        _left = fieldProp("LeftField", CT_RECOVERY_TIME);
+        _right = fieldProp("RightField", CT_STEPS);
+        _top = fieldProp("TopField", CT_INVALID);
+        WatchUi.requestUpdate();
+    }
+
+    private function prop(key as String, fallback as Number) as Number {
+        try {
+            var v = Application.Properties.getValue(key);
+            if (v instanceof Number) {
+                return v;
+            }
+        } catch (e) {
+        }
+        return fallback;
+    }
+
+    private function fieldProp(key as String, fallback as Number) as Number? {
+        var type = prop(key, fallback);
+        return type == CT_INVALID ? null : type;
+    }
+
+    private function applyStyle(style as Number?) as Void {
+        if (style == null || style < 1 || style > 12) {
+            style = DEFAULT_STYLE;
+        }
+        _dial = [DIAL_RAILWAY, DIAL_QUARTET, DIAL_BATONS, DIAL_CLASSIC][(style - 1) / 3];
+        _hands = [HANDS_DAUPHINE, HANDS_HAIRLINE, HANDS_FLOATING][(style - 1) % 3];
+    }
+
+    private function applyShow(code as Number) as Void {
+        _showLogo = code == SHOW_BOTH || code == SHOW_LOGO;
+        _showTime = code == SHOW_BOTH || code == SHOW_TIME;
     }
 
     function applyConfig(cfg as Application.WatchFaceConfig.Settings?) as Void {
         if (cfg == null) {
             return;
         }
-        var style = cfg.styleId;
-        if (style == null || style < 1 || style > 12) {
-            style = DEFAULT_STYLE;
-        }
-        _dial = [DIAL_RAILWAY, DIAL_QUARTET, DIAL_BATONS, DIAL_CLASSIC][(style - 1) / 3];
-        _hands = [HANDS_DAUPHINE, HANDS_HAIRLINE, HANDS_FLOATING][(style - 1) % 3];
+        applyStyle(cfg.styleId);
 
         var show = cfg.complicationColor;
-        var code = (show != null && show.color != null) ? show.color as Number : SHOW_BOTH;
-        _showLogo = code == SHOW_BOTH || code == SHOW_LOGO;
-        _showTime = code == SHOW_BOTH || code == SHOW_TIME;
+        applyShow((show != null && show.color != null) ? show.color as Number : SHOW_BOTH);
 
         var accent = cfg.accentColor;
         _accent = (accent != null && accent.color != null) ? accent.color as Number : DEFAULT_ACCENT;
@@ -605,6 +639,9 @@ class FaceView extends WatchUi.WatchFace {
                 if (hr == null) {
                     hr = complicationValue(type);
                 }
+                if (hr == null) {
+                    hr = lastHeartRate();
+                }
                 return [hr == null ? "--" : hr.toString(), null];
             }
             case CT_BODY_BATTERY:
@@ -635,6 +672,20 @@ class FaceView extends WatchUi.WatchFace {
         }
         var v = complicationValue(type);
         return [v == null ? "--" : v.toString(), null];
+    }
+
+    // Latest sample of the wrist heart rate history. The fenix 6 has no
+    // complications, and outside an activity getActivityInfo() is often empty.
+    private function lastHeartRate() as Number? {
+        if (!(ActivityMonitor has :getHeartRateHistory)) {
+            return null;
+        }
+        var sample = ActivityMonitor.getHeartRateHistory(1, true).next();
+        if (sample == null || sample.heartRate == null
+                || sample.heartRate == ActivityMonitor.INVALID_HR_SAMPLE) {
+            return null;
+        }
+        return sample.heartRate;
     }
 
     private function complicationValue(type as Number) as Number? {

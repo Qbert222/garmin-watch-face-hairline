@@ -1,0 +1,68 @@
+<!-- fenix 6 (Connect IQ 3.4): no Complications module, so only fields the face reads directly (no Body Battery, stress, sunrise / sunset, solar, temperature). -->
+<settings>
+    <setting propertyKey="@Properties.Style" title="@Strings.SetStyle">
+        <settingConfig type="list">
+            <listEntry value="1">@Strings.Style1</listEntry>
+            <listEntry value="2">@Strings.Style2</listEntry>
+            <listEntry value="3">@Strings.Style3</listEntry>
+            <listEntry value="4">@Strings.Style4</listEntry>
+            <listEntry value="5">@Strings.Style5</listEntry>
+            <listEntry value="6">@Strings.Style6</listEntry>
+            <listEntry value="7">@Strings.Style7</listEntry>
+            <listEntry value="8">@Strings.Style8</listEntry>
+            <listEntry value="9">@Strings.Style9</listEntry>
+            <listEntry value="10">@Strings.Style10</listEntry>
+            <listEntry value="11">@Strings.Style11</listEntry>
+            <listEntry value="12">@Strings.Style12</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.LeftField" title="@Strings.SetLeft">
+        <settingConfig type="list">
+            <listEntry value="21">@Strings.FieldRecovery</listEntry>
+            <listEntry value="2">@Strings.FieldSteps</listEntry>
+            <listEntry value="18">@Strings.FieldHeartRate</listEntry>
+            <listEntry value="3">@Strings.FieldCalories</listEntry>
+            <listEntry value="4">@Strings.FieldFloors</listEntry>
+            <listEntry value="5">@Strings.FieldIntensity</listEntry>
+            <listEntry value="17">@Strings.FieldNotifications</listEntry>
+            <listEntry value="0">@Strings.FieldEmpty</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.RightField" title="@Strings.SetRight">
+        <settingConfig type="list">
+            <listEntry value="21">@Strings.FieldRecovery</listEntry>
+            <listEntry value="2">@Strings.FieldSteps</listEntry>
+            <listEntry value="18">@Strings.FieldHeartRate</listEntry>
+            <listEntry value="3">@Strings.FieldCalories</listEntry>
+            <listEntry value="4">@Strings.FieldFloors</listEntry>
+            <listEntry value="5">@Strings.FieldIntensity</listEntry>
+            <listEntry value="17">@Strings.FieldNotifications</listEntry>
+            <listEntry value="0">@Strings.FieldEmpty</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.TopField" title="@Strings.SetTop">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.FieldEmpty</listEntry>
+            <listEntry value="1">@Strings.FieldBatteryDays</listEntry>
+            <listEntry value="17">@Strings.FieldNotifications</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.Accent" title="@Strings.SetAccent">
+        <settingConfig type="list">
+            <listEntry value="16733440">@Strings.ColorOrange</listEntry>
+            <listEntry value="16711680">@Strings.ColorRed</listEntry>
+            <listEntry value="16755200">@Strings.ColorAmber</listEntry>
+            <listEntry value="5635840">@Strings.ColorGreen</listEntry>
+            <listEntry value="43775">@Strings.ColorBlue</listEntry>
+            <listEntry value="11163135">@Strings.ColorViolet</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.Show" title="@Strings.SetShow">
+        <settingConfig type="list">
+            <listEntry value="11184810">@Strings.ShowBoth</listEntry>
+            <listEntry value="10066329">@Strings.ShowLogo</listEntry>
+            <listEntry value="8947848">@Strings.ShowTime</listEntry>
+            <listEntry value="5592405">@Strings.ShowNone</listEntry>
+        </settingConfig>
+    </setting>
+</settings>

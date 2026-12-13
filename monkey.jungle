@@ -3,3 +3,19 @@ project.manifest = manifest.xml
 base.excludeAnnotations = nobrand
 enduro3.excludeAnnotations = brand
 enduro4.excludeAnnotations = brand
+
+# Settings in the Connect IQ phone app for the watches without the on-device
+# editor. The fenix 6 (CIQ 3.4) gets a shorter field list.
+fenix6.resourcePath = $(fenix6.resourcePath);resources-appsettings;resources-appsettings-fenix6
+fenix6s.resourcePath = $(fenix6s.resourcePath);resources-appsettings;resources-appsettings-fenix6
+fenix6pro.resourcePath = $(fenix6pro.resourcePath);resources-appsettings;resources-appsettings-fenix6
+fenix6spro.resourcePath = $(fenix6spro.resourcePath);resources-appsettings;resources-appsettings-fenix6
+fenix6xpro.resourcePath = $(fenix6xpro.resourcePath);resources-appsettings;resources-appsettings-fenix6
+fenix7.resourcePath = $(fenix7.resourcePath);resources-appsettings;resources-appsettings-fenix7
+fenix7s.resourcePath = $(fenix7s.resourcePath);resources-appsettings;resources-appsettings-fenix7
+fenix7x.resourcePath = $(fenix7x.resourcePath);resources-appsettings;resources-appsettings-fenix7
+fenix7pro.resourcePath = $(fenix7pro.resourcePath);resources-appsettings;resources-appsettings-fenix7
+fenix7spro.resourcePath = $(fenix7spro.resourcePath);resources-appsettings;resources-appsettings-fenix7
+fenix7xpro.resourcePath = $(fenix7xpro.resourcePath);resources-appsettings;resources-appsettings-fenix7
+fenix7pronowifi.resourcePath = $(fenix7pronowifi.resourcePath);resources-appsettings;resources-appsettings-fenix7
+fenix7xpronowifi.resourcePath = $(fenix7xpronowifi.resourcePath);resources-appsettings;resources-appsettings-fenix7

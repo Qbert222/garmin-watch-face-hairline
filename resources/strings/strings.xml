@@ -26,4 +26,27 @@
     <string id="ColorGreen">Green</string>
     <string id="ColorBlue">Blue</string>
     <string id="ColorViolet">Violet</string>
+
+    <string id="SetStyle">Style</string>
+    <string id="SetLeft">Data field 1 (left)</string>
+    <string id="SetRight">Data field 2 (right)</string>
+    <string id="SetTop">Data field 3 (under the battery)</string>
+    <string id="SetAccent">Accent colour</string>
+    <string id="SetShow">Logo and time</string>
+
+    <string id="FieldRecovery">Recovery time</string>
+    <string id="FieldSteps">Steps</string>
+    <string id="FieldHeartRate">Heart rate</string>
+    <string id="FieldBodyBattery">Body Battery</string>
+    <string id="FieldStress">Stress</string>
+    <string id="FieldCalories">Calories</string>
+    <string id="FieldFloors">Floors climbed</string>
+    <string id="FieldIntensity">Intensity minutes</string>
+    <string id="FieldSunrise">Sunrise</string>
+    <string id="FieldSunset">Sunset</string>
+    <string id="FieldNotifications">Notifications</string>
+    <string id="FieldBatteryDays">Battery days</string>
+    <string id="FieldSolar">Solar input</string>
+    <string id="FieldTemperature">Temperature</string>
+    <string id="FieldEmpty">Empty</string>
 </strings>

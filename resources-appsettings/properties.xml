@@ -1,0 +1,12 @@
+<!-- Settings in the Connect IQ phone app, for watches without the on-device
+     editor (fenix 6 / 7). The values are the same codes the editor hands to
+     FaceView.applyConfig: style 1-12, complication type numbers (0 = empty),
+     accent colour, and the grey that switches the wordmark and the time. -->
+<properties>
+    <property id="Style" type="number">11</property>
+    <property id="LeftField" type="number">21</property>
+    <property id="RightField" type="number">2</property>
+    <property id="TopField" type="number">0</property>
+    <property id="Accent" type="number">16733440</property>
+    <property id="Show" type="number">11184810</property>
+</properties>
