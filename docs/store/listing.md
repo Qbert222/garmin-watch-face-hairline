@@ -6,7 +6,7 @@ Copy-paste texts for the store submission form.
 | --- | --- |
 | App name | Hairline |
 | App type | Watch face |
-| Version | 1.10.0 |
+| Version | 1.10.1 |
 | Package | `bin/Hairline.iq` (built with `tools/build.sh`) |
 | Price | Free |
 | Category | Watch face |
@@ -62,7 +62,11 @@ The fēnix 6 and the Forerunner 245 / 645 / 745 / 945 leave out the week styles 
 
 Free, no ads, no data leaves the watch. Source code and changelog: github.com/lennartblom/garmin-watch-face-hairline
 
-**What's new (1.10.0)**
+**What's new (1.10.1)**
+
+• Larger value under the battery: data field 3 now has the size of the left and right values
+
+**1.10.0**
 
 • More Forerunners: 70, 165, 165 Music, 170, 170 Music, 265S and 570 42mm
 • Forerunner 70 / 170 / 570 42mm: set up on the watch in the watch face editor; 165 and 265S in the Connect IQ app
@@ -109,7 +113,11 @@ Die fēnix 6 und die Forerunner 245 / 645 / 745 / 945 haben keine Wochen-Stile u
 
 Kostenlos, ohne Werbung, keine Daten verlassen die Uhr. Quellcode und Changelog: github.com/lennartblom/garmin-watch-face-hairline
 
-**Neu in 1.10.0**
+**Neu in 1.10.1**
+
+• Größerer Wert unter dem Akku: Datenfeld 3 hat jetzt die Größe der Werte links und rechts
+
+**1.10.0**
 
 • Weitere Forerunner: 70, 165, 165 Music, 170, 170 Music, 265S und 570 42mm
 • Forerunner 70 / 170 / 570 42mm: Einstellungen direkt auf der Uhr im Watchface-Editor; 165 und 265S in der Connect IQ App

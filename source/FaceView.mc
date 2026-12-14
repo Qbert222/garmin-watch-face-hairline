@@ -629,14 +629,14 @@ class FaceView extends WatchUi.WatchFace {
         }
     }
 
-    // Small readout under the battery.
+    // Readout under the battery, in the size of the side fields' values.
     function drawTop(dc as Dc) as Void {
         var text = topText();
         if (text == null) {
             return;
         }
         var c = fieldCenter(SLOT_TOP);
-        drawSpaced(dc, c[0], c[1], _time != null ? _time : _data, text, px(1));
+        drawSpaced(dc, c[0], c[1], _data, text, px(1));
     }
 
     private function topText() as String? {

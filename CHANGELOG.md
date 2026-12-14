@@ -2,6 +2,13 @@
 
 Store versions and their git tags.
 
+## 1.10.1 (`2026.12.13`)
+
+**Larger value under the battery.**
+
+- The value of data field 3 under the battery (battery days, solar, temperature, sunrise, sunset, notifications) is now drawn in the size of the left and right values instead of the size of the small digital time. On the fēnix 6 it already was.
+- No other changes.
+
 ## 1.10.0 (`2026.12.12`)
 
 **More Forerunners: 390 and 360 px screens.**
